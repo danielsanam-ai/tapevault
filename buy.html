@@ -68,6 +68,7 @@ a.step:hover{border-color:#3b6fd8;transform:translateY(-1px)}
 .cmp ul{list-style:none;padding:0;margin:10px 0 0;font-size:13.5px;line-height:1.9;color:#eef1f8}
 .cmp li:before{content:"✓ ";color:#8fd19e}
 .badge.warn{background:#5c461f;color:#f5c36b}
+.lang-tg{background:none;border:0.5px solid #4e576c;color:#e8ecf5;border-radius:7px;padding:4px 10px;font:inherit;font-size:13px;cursor:pointer;margin-left:12px}
 .curs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 @media (max-width:620px){.curs{grid-template-columns:1fr}}
 .cur{background:#23262e;border:0.5px solid #4e576c;border-radius:10px;padding:12px 14px;cursor:pointer;text-align:left;color:#f7f8fc;font:inherit}
@@ -79,23 +80,15 @@ a.step:hover{border-color:#3b6fd8;transform:translateY(-1px)}
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><a class="logo" href="/"><b>Tape</b>Vault</a><a href="#" id="planToggle" style="font-size:13px">요금제 보기</a></div>
-  <h1>라이선스 구매</h1>
-  <p class="sub">1년 사용권 · 자동 갱신 없음 · 국내 카드(원화, 부가세 별도) 또는 해외 PayPal(달러, 한국 부가세 없음). 결제가 끝나면 라이선스가 바로 발급되어 앱에 적용됩니다.</p>
-  <div id="testBanner" class="test hide">테스트 모드입니다. 실제로 청구되지 않습니다.</div>
+  <div class="top"><a class="logo" href="/"><b>Tape</b>Vault</a><span><a href="#" id="planToggle" style="font-size:13px" data-i18n="plans_btn">요금제 보기</a><button type="button" class="lang-tg" id="langTg">English</button></span></div>
+  <h1 data-i18n="h1">라이선스 구매</h1>
+  <p class="sub" data-i18n="sub">1년 사용권 · 자동 갱신 없음 · 국내 카드(원화, 부가세 별도) 또는 해외 PayPal(달러, 한국 부가세 없음). 결제가 끝나면 라이선스가 바로 발급되어 앱에 적용됩니다.</p>
+  <div id="testBanner" class="test hide" data-i18n="test">테스트 모드입니다. 실제로 청구되지 않습니다.</div>
 
   <!-- 요금제 비교 (상단 '요금제 보기') -->
   <div id="planPanel" class="card hide fadein">
-    <div class="who" style="margin-bottom:12px"><h2 style="margin:0">요금제 비교</h2><button class="btn ghost" id="planClose">닫기</button></div>
-    <div class="cmp">
-      <div class="hot"><h3>STARTER</h3><div class="pr">연 36만원 <small>부가세 별도</small></div><div class="note" style="margin:0">단독 LTO 드라이브 환경(최대 2대)</div>
-        <ul><li>LTO 드라이브 최대 2대 (LTO-5~LTO-9)</li><li>무제한 테이프</li><li>썸네일 자동 생성</li><li>전체 텍스트 검색</li><li>내장 동영상 플레이어</li><li>이메일 지원</li></ul></div>
-      <div><h3>AUTOLOADER</h3><div class="pr">연 72만원 <small>부가세 별도</small></div><div class="note" style="margin:0">테이프 오토로더 / 라이브러리 환경</div>
-        <ul><li>LTO 오토로더 / 라이브러리 지원</li><li>LTO 드라이브 수 제한 없음</li><li>자동화된 테이프 슬롯 관리</li><li>일괄 아카이브 및 복원 작업</li><li>고급 검색 및 필터</li><li>우선 지원</li></ul></div>
-      <div><h3>ENTERPRISE</h3><div class="pr">맞춤 견적</div><div class="note" style="margin:0">멀티 라이브러리 · 커스텀 배포 · SLA</div>
-        <ul><li>복수 테이프 라이브러리</li><li>현장 배포 및 설치</li><li>커스텀 통합 지원</li><li>전용 SLA</li><li>직원 교육 포함</li></ul>
-        <p class="note">견적 상품은 별도 계약·세금계산서로 결제되며, 토스페이먼츠 온라인 카드 결제(PG)를 이용하지 않습니다. <a href="mailto:support@tapevault.net">영업팀 문의</a></p></div>
-    </div>
+    <div class="who" style="margin-bottom:12px"><h2 style="margin:0" data-i18n="cmp_t">요금제 비교</h2><button class="btn ghost" id="planClose" data-i18n="close">닫기</button></div>
+    <div class="cmp" data-i18n="cmp"></div>
   </div>
 
   <!-- 결과 (토스 결제창에서 돌아왔을 때) -->
@@ -103,11 +96,11 @@ a.step:hover{border-color:#3b6fd8;transform:translateY(-1px)}
 
   <!-- 1) 로그인 -->
   <div id="loginCard" class="card">
-    <h2>1. 로그인</h2>
-    <p class="note" style="margin-top:0">결제한 라이선스는 로그인한 계정에 적용됩니다. TapeVault 앱과 같은 계정으로 로그인하세요.</p>
+    <h2 data-i18n="s1">1. 로그인</h2>
+    <p class="note" style="margin-top:0" data-i18n="s1_note">결제한 라이선스는 로그인한 계정에 적용됩니다. TapeVault 앱과 같은 계정으로 로그인하세요.</p>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <a class="btn" id="goLogin" href="login.html?next=buy.html" style="text-decoration:none">로그인</a>
-      <a class="btn" id="goSignup" href="login.html?mode=signup&next=buy.html" style="text-decoration:none;background:none;border:0.5px solid #4e576c;color:#f7f8fc">회원가입 (1개월 무료 체험)</a>
+      <a class="btn" id="goLogin" href="login.html?next=buy.html" style="text-decoration:none" data-i18n="login">로그인</a>
+      <a class="btn" id="goSignup" href="login.html?mode=signup&next=buy.html" style="text-decoration:none;background:none;border:0.5px solid #4e576c;color:#f7f8fc" data-i18n="signup">회원가입 (1개월 무료 체험)</a>
     </div>
     <div id="loginMsg" class="msg"></div>
   </div>
@@ -115,38 +108,34 @@ a.step:hover{border-color:#3b6fd8;transform:translateY(-1px)}
   <!-- 2) 요금제 + 결제 -->
   <div id="buyCard" class="hide">
     <div class="card hide" id="whoCard">
-      <div class="who"><span id="who"></span><button class="btn ghost" id="logout">로그아웃</button></div>
+      <div class="who"><span id="who"></span><button class="btn ghost" id="logout" data-i18n="logout">로그아웃</button></div>
       <div id="current"></div>
     </div>
     <div class="card">
-      <h2>2. 에디션 선택</h2>
+      <h2 data-i18n="s2">2. 에디션 선택</h2>
       <div class="plans" id="plans"></div>
-      <p class="note">PC 여러 대(Copy)나 영구 라이선스는 <a href="mailto:support@tapevault.net">support@tapevault.net</a> 으로 문의해 주세요.</p>
+      <p class="note" data-i18n="s2_note">PC 여러 대(Copy)나 영구 라이선스는 <a href="mailto:support@tapevault.net">support@tapevault.net</a> 으로 문의해 주세요.</p>
     </div>
     <div class="card">
-      <h2>3. 결제</h2>
+      <h2 data-i18n="s3">3. 결제</h2>
       <div class="curs" id="curs">
-        <button type="button" class="cur" data-cur="KRW"><b>국내 카드 · 원화</b><span>국내 발행 카드 · 부가세 10% 포함 결제</span></button>
-        <button type="button" class="cur" data-cur="USD"><b>Overseas · PayPal (USD)</b><span>해외 고객 · 달러 결제 · 한국 부가세 없음</span></button>
+        <button type="button" class="cur" data-cur="KRW" data-i18n="cur_krw"><b>국내 카드 · 원화</b><span>국내 발행 카드 · 부가세 10% 포함 결제</span></button>
+        <button type="button" class="cur" data-cur="USD" data-i18n="cur_usd"><b>Overseas · PayPal (USD)</b><span>해외 고객 · 달러 결제 · 한국 부가세 없음</span></button>
       </div>
-      <label class="ctry hide" id="ctryBox">Country / 국가
+      <label class="ctry hide" id="ctryBox"><span data-i18n="country">Country / 국가</span>
         <select id="country"></select>
       </label>
       <div id="payment-method"></div>
       <div id="agreement"></div>
-      <button class="btn" id="payBtn" disabled>결제하기</button>
+      <button class="btn" id="payBtn" disabled>…</button>
       <div id="payMsg" class="msg"></div>
     </div>
-    <div class="links" style="margin-top:4px"><a href="how-to-install.html">설치 가이드</a><a href="/#download">앱 다운로드</a><a href="/">홈으로</a><a href="mailto:support@tapevault.net">문의하기</a><a href="#" style="margin-left:auto;color:#dfe4f0" onclick="document.getElementById('logout').click();return false">로그아웃</a></div>
+    <div class="links" style="margin-top:4px" data-i18n="links"></div>
   </div>
-  <footer style="margin-top:40px;border-top:0.5px solid #424857;padding-top:18px;font-size:13px;color:#c2cadc;line-height:1.8">
-    <a href="refund-policy.html">환불 정책</a> · <a href="terms-of-service.html">이용약관</a> · <a href="privacy-policy.html">개인정보 처리방침</a><br>
-    상호: 주식회사 베테랑아이티 · 대표자: 오재화 · 사업자등록번호: 326-86-02786<br>
-    통신판매업 신고번호: 2025-서울서초-3564 · 주소: 서울특별시 서초구 서초대로 275, 중앙빌딩 202호25A (서초동)<br>
-    전화: 070-8080-4664 · 이메일: <a href="mailto:support@tapevault.net">support@tapevault.net</a> · 결제대행: 토스페이먼츠
-  </footer>
+  <footer style="margin-top:40px;border-top:0.5px solid #424857;padding-top:18px;font-size:13px;color:#c2cadc;line-height:1.8"><div data-i18n="foot"></div></footer>
 </div>
 
+<script src="lang.js"></script>
 <script src="vendor/supabase-js-2.45.4.min.js"></script>
 <script src="https://js.tosspayments.com/v2/standard"></script>
 <script>
@@ -169,19 +158,110 @@ const usd = n => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits
 const sb = supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey);
 if (CFG.tossClientKey.startsWith('test_')) $('testBanner').classList.remove('hide');
 
-const ERR = {
-  EDITION_CHANGE: '사용 중인 유료 라이선스와 다른 에디션은 남은 기간 정산이 필요해 온라인으로 바꿀 수 없습니다. support@tapevault.net 으로 문의해 주세요.',
-  ALREADY_PERPETUAL: '이미 영구 라이선스를 쓰고 계십니다. 추가 구매가 필요 없습니다.',
-  BAD_EDITION: '알 수 없는 에디션입니다.',
-  BAD_CURRENCY: '이 결제 방식은 아직 준비되지 않았습니다. support@tapevault.net 으로 문의해 주세요.',
+
+const MAIL = '<a href="mailto:support@tapevault.net">support@tapevault.net</a>';
+const LINKS = (a, b, c, d, e) => `<a href="how-to-install.html">${a}</a><a href="/#download">${b}</a><a href="/">${c}</a><a href="mailto:support@tapevault.net">${d}</a><a href="#" style="margin-left:auto;color:#dfe4f0" onclick="document.getElementById('logout').click();return false">${e}</a>`;
+const T = {
+  ko: {
+    title: 'TapeVault 라이선스 구매', plans_btn: '요금제 보기', h1: '라이선스 구매',
+    sub: '1년 사용권 · 자동 갱신 없음 · 국내 카드(원화, 부가세 별도) 또는 해외 PayPal(달러, 한국 부가세 없음). 결제가 끝나면 라이선스가 바로 발급되어 앱에 적용됩니다.',
+    test: '테스트 모드입니다. 실제로 청구되지 않습니다.', cmp_t: '요금제 비교', close: '닫기',
+    cmp: `<div class="hot"><h3>STARTER</h3><div class="pr">연 36만원 <small>부가세 별도</small></div><div class="note" style="margin:0">해외: 연 $360 (한국 부가세 없음)</div><div class="note" style="margin:0">단독 LTO 드라이브 환경(최대 2대)</div>
+        <ul><li>LTO 드라이브 최대 2대 (LTO-5~LTO-9)</li><li>무제한 테이프</li><li>썸네일 자동 생성</li><li>전체 텍스트 검색</li><li>내장 동영상 플레이어</li><li>이메일 지원</li></ul></div>
+      <div><h3>AUTOLOADER</h3><div class="pr">연 72만원 <small>부가세 별도</small></div><div class="note" style="margin:0">해외: 연 $720 (한국 부가세 없음)</div><div class="note" style="margin:0">테이프 오토로더 / 라이브러리 환경</div>
+        <ul><li>LTO 오토로더 / 라이브러리 지원</li><li>LTO 드라이브 수 제한 없음</li><li>자동화된 테이프 슬롯 관리</li><li>일괄 아카이브 및 복원 작업</li><li>고급 검색 및 필터</li><li>우선 지원</li></ul></div>
+      <div><h3>ENTERPRISE</h3><div class="pr">맞춤 견적</div><div class="note" style="margin:0">멀티 라이브러리 · 커스텀 배포 · SLA</div>
+        <ul><li>복수 테이프 라이브러리</li><li>현장 배포 및 설치</li><li>커스텀 통합 지원</li><li>전용 SLA</li><li>직원 교육 포함</li></ul>
+        <p class="note">견적 상품은 별도 계약·세금계산서로 결제되며, 토스페이먼츠 온라인 카드 결제(PG)를 이용하지 않습니다. <a href="mailto:support@tapevault.net">영업팀 문의</a></p></div>`,
+    s1: '1. 로그인', s1_note: '결제한 라이선스는 로그인한 계정에 적용됩니다. TapeVault 앱과 같은 계정으로 로그인하세요.', login: '로그인', signup: '회원가입 (1개월 무료 체험)', logout: '로그아웃',
+    s2: '2. 에디션 선택', s2_note: `PC 여러 대(Copy)나 영구 라이선스는 ${MAIL} 으로 문의해 주세요.`, s3: '3. 결제',
+    cur_krw: '<b>국내 카드 · 원화</b><span>국내 발행 카드 · 부가세 10% 포함 결제</span>', cur_usd: '<b>해외 · PayPal (USD)</b><span>해외 고객 · 달러 결제 · 한국 부가세 없음</span>',
+    country: '국가', country_other: '그 밖의 국가 — support@tapevault.net 으로 문의',
+    links: LINKS('설치 가이드', '앱 다운로드', '홈으로', '문의하기', '로그아웃'),
+    foot: `<a href="refund-policy.html">환불 정책</a> · <a href="terms-of-service.html">이용약관</a> · <a href="privacy-policy.html">개인정보 처리방침</a><br>
+    상호: 주식회사 베테랑아이티 · 대표자: 오재화 · 사업자등록번호: 326-86-02786<br>
+    통신판매업 신고번호: 2025-서울서초-3564 · 주소: 서울특별시 서초구 서초대로 275, 중앙빌딩 202호25A (서초동)<br>
+    전화: 070-8080-4664 · 이메일: ${MAIL} · 결제대행: 토스페이먼츠`,
+    // 동적
+    my_lic: '내 라이선스', ed: '에디션', lic_no: '라이선스 번호', period: '사용 기간', unlimited: '제한 없음', until: d => `${d} 까지`, left: n => `${n}일 남음`,
+    kind: { trial: '체험', beta: '베타', paid: '유료', perpetual: '영구' }, st_susp: '정지', st_exp: '만료', st_ok: '사용 중',
+    note_paid: '같은 에디션을 구매하면 만료일에서 1년이 늘어납니다.', note_trial: '아래에서 구매하면 오늘부터 1년 유료 라이선스로 바뀝니다.',
+    vat_plus: '+ 부가세', vat_incl: (a, v) => `결제 금액 ${a} (부가세 ${v} 포함)`, per_year: ' / 1년', no_vat: '한국 부가세 없음',
+    months: n => `${n}개월`, ed_starter: '드라이브 2대까지', ed_auto: '오토로더·라이브러리, 드라이브 제한 없음',
+    pay_krw: a => `${a} 결제하기`, pay_usd: a => `PayPal로 ${a} 결제하기`,
+    e_price: '가격 정보를 불러오지 못했습니다: ', e_widget: '결제창을 불러오지 못했습니다: ', need_login: '결제하려면 먼저 로그인하거나 회원가입해 주세요.',
+    preparing: '결제를 준비하고 있습니다. 잠시 후 다시 눌러 주세요.', need_country: '국가를 선택해 주세요. 목록에 없으면 support@tapevault.net 으로 문의해 주세요.',
+    ERR: { EDITION_CHANGE: '사용 중인 유료 라이선스와 다른 에디션은 남은 기간 정산이 필요해 온라인으로 바꿀 수 없습니다. support@tapevault.net 으로 문의해 주세요.', ALREADY_PERPETUAL: '이미 영구 라이선스를 쓰고 계십니다. 추가 구매가 필요 없습니다.', BAD_EDITION: '알 수 없는 에디션입니다.', BAD_CURRENCY: '이 결제 방식은 아직 준비되지 않았습니다. support@tapevault.net 으로 문의해 주세요.' },
+    fail_t: '결제가 완료되지 않았습니다', fail_m: '결제를 취소했거나 실패했습니다.', retry: '다시 시도',
+    checking: '<h2>결제를 확인하는 중입니다…</h2><p class="note">이 화면을 닫지 마세요.</p>',
+    relogin: '<h2>로그인이 풀렸습니다</h2><p class="note">다시 로그인하면 결제 확인을 이어서 합니다.</p>', err_n: n => '오류 ' + n,
+    done_t: '결제가 완료되었습니다', done_s: '라이선스가 계정에 바로 적용되었습니다.', lic: '라이선스', valid: '사용 기간', order: '주문번호',
+    done_note: e => `앱에 같은 계정으로 로그인하면 바로 적용됩니다. 이미 로그인되어 있다면 앱을 다시 실행해 주세요. 안내 메일을 ${e} 로 보냈습니다.`, acct_email: '계정 이메일',
+    st1: '1단계', st1b: '앱 다운로드 →', st1s: 'Windows · macOS', st2: '2단계', st2b: '설치 가이드 →', st2s: '설치와 첫 실행 방법', st3: '3단계', st3b: '같은 계정으로 로그인', paid_acct: '결제한 계정',
+    done_links: ['내 라이선스 보기', '홈으로', '문의하기', '로그아웃'],
+    cerr_t: '<h2>결제 확인 중 문제가 생겼습니다</h2>', cerr_note: '결제가 되었다면 이 화면을 새로고침해 보세요. 계속 안 되면 주문번호와 함께 support@tapevault.net 으로 알려 주세요.', order_no: '주문번호',
+  },
+  en: {
+    title: 'Buy a TapeVault license', plans_btn: 'Compare plans', h1: 'Buy a license',
+    sub: 'One-year license · no automatic renewal · PayPal in US dollars (no Korean VAT), or a Korean card in won. Your license is issued and applied to the app as soon as payment is complete.',
+    test: 'Test mode. You will not be charged.', cmp_t: 'Compare plans', close: 'Close',
+    cmp: `<div class="hot"><h3>STARTER</h3><div class="pr">$360 <small>/ year</small></div><div class="note" style="margin:0">In Korea: ₩360,000 + VAT</div><div class="note" style="margin:0">Standalone LTO drives (up to 2)</div>
+        <ul><li>Up to 2 LTO drives (LTO-5 to LTO-9)</li><li>Unlimited tapes</li><li>Automatic thumbnails</li><li>Full-text search</li><li>Built-in video player</li><li>Email support</li></ul></div>
+      <div><h3>AUTOLOADER</h3><div class="pr">$720 <small>/ year</small></div><div class="note" style="margin:0">In Korea: ₩720,000 + VAT</div><div class="note" style="margin:0">Tape autoloaders / libraries</div>
+        <ul><li>LTO autoloader / library support</li><li>No limit on LTO drives</li><li>Automated tape slot management</li><li>Batch archive and restore</li><li>Advanced search and filters</li><li>Priority support</li></ul></div>
+      <div><h3>ENTERPRISE</h3><div class="pr">Custom quote</div><div class="note" style="margin:0">Multiple libraries · custom deployment · SLA</div>
+        <ul><li>Multiple tape libraries</li><li>On-site deployment and installation</li><li>Custom integration</li><li>Dedicated SLA</li><li>Staff training</li></ul>
+        <p class="note">Quoted products are paid under a separate contract and invoice, not through online card payment. <a href="mailto:support@tapevault.net">Contact sales</a></p></div>`,
+    s1: '1. Sign in', s1_note: 'The license you buy is applied to the account you sign in with. Use the same account as in the TapeVault app.', login: 'Sign in', signup: 'Sign up (1-month free trial)', logout: 'Sign out',
+    s2: '2. Choose an edition', s2_note: `For several PCs (copies) or a perpetual license, contact ${MAIL}.`, s3: '3. Payment',
+    cur_krw: '<b>Korean card · KRW</b><span>Cards issued in Korea · 10% VAT included</span>', cur_usd: '<b>Overseas · PayPal (USD)</b><span>Outside Korea · US dollars · no Korean VAT</span>',
+    country: 'Country', country_other: 'Other — contact support@tapevault.net',
+    links: LINKS('Install guide', 'Download the app', 'Home', 'Contact us', 'Sign out'),
+    foot: `<a href="refund-policy.html">Refund Policy</a> · <a href="terms-of-service.html">Terms of Service</a> · <a href="privacy-policy.html">Privacy Policy</a><br>
+    Company: Veteran IT Co., Ltd. · CEO: 오재화 · Business Reg. No.: 326-86-02786<br>
+    E-commerce Business Reg. No.: 2025-서울서초-3564 · Address: Jungang Bldg. Unit 202-25A, 275 Seocho-daero, Seocho-gu, Seoul, Republic of Korea<br>
+    Tel: 070-8080-4664 · Email: ${MAIL} · Payments by Toss Payments`,
+    my_lic: 'My license', ed: 'Edition', lic_no: 'License number', period: 'Valid until', unlimited: 'No expiry', until: d => d, left: n => `${n} day${n === 1 ? '' : 's'} left`,
+    kind: { trial: 'Trial', beta: 'Beta', paid: 'Paid', perpetual: 'Perpetual' }, st_susp: 'Suspended', st_exp: 'Expired', st_ok: 'Active',
+    note_paid: 'Buying the same edition adds one year to the expiry date.', note_trial: 'Buying below turns this into a one-year paid license starting today.',
+    vat_plus: '+ VAT', vat_incl: (a, v) => `You pay ${a} (incl. ${v} VAT)`, per_year: ' / 1 year', no_vat: 'No Korean VAT',
+    months: n => `${n} months`, ed_starter: 'Up to 2 drives', ed_auto: 'Autoloaders and libraries, no drive limit',
+    pay_krw: a => `Pay ${a}`, pay_usd: a => `Pay ${a} with PayPal`,
+    e_price: 'Could not load prices: ', e_widget: 'Could not load the payment form: ', need_login: 'Please sign in or sign up before paying.',
+    preparing: 'Preparing your payment. Please press the button again in a moment.', need_country: 'Please choose your country. If it is not listed, contact support@tapevault.net.',
+    ERR: { EDITION_CHANGE: 'You have an active paid license for a different edition. Changing editions requires settling the remaining period, so it cannot be done online. Please contact support@tapevault.net.', ALREADY_PERPETUAL: 'You already have a perpetual license. No purchase is needed.', BAD_EDITION: 'Unknown edition.', BAD_CURRENCY: 'This payment method is not available yet. Please contact support@tapevault.net.' },
+    fail_t: 'Payment was not completed', fail_m: 'The payment was canceled or failed.', retry: 'Try again',
+    checking: '<h2>Confirming your payment…</h2><p class="note">Please do not close this page.</p>',
+    relogin: '<h2>You were signed out</h2><p class="note">Sign in again and we will finish confirming your payment.</p>', err_n: n => 'Error ' + n,
+    done_t: 'Payment complete', done_s: 'Your license has been applied to your account.', lic: 'License', valid: 'Valid until', order: 'Order',
+    done_note: e => `Sign in to the app with the same account and it applies right away. If you are already signed in, restart the app. We sent a receipt to ${e}.`, acct_email: 'your account email',
+    st1: 'Step 1', st1b: 'Download the app →', st1s: 'Windows · macOS', st2: 'Step 2', st2b: 'Install guide →', st2s: 'Installation and first run', st3: 'Step 3', st3b: 'Sign in with the same account', paid_acct: 'The account you paid with',
+    done_links: ['View my license', 'Home', 'Contact us', 'Sign out'],
+    cerr_t: '<h2>There was a problem confirming your payment</h2>', cerr_note: 'If you were charged, try reloading this page. If it still fails, email support@tapevault.net with your order number.', order_no: 'Order',
+  },
 };
-const errText = e => { const m = String(e && e.message || e); const k = Object.keys(ERR).find(k => m.includes(k)); return k ? ERR[k] : m; };
+let LANG = 'ko';
+const t = (k, ...a) => { const v = (T[LANG] && T[LANG][k] !== undefined) ? T[LANG][k] : T.ko[k]; return typeof v === 'function' ? v(...a) : v; };
+function applyLang(l) {
+  LANG = l === 'ko' ? 'ko' : 'en';
+  document.documentElement.lang = LANG;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  document.getElementById('langTg').textContent = LANG === 'ko' ? 'English' : '한국어';
+  const other = document.querySelector('#country option[value=""]'); if (other) other.textContent = t('country_other');
+  if (typeof prices !== 'undefined' && prices.length) renderPlans();
+  if (typeof lastLicense !== 'undefined' && lastLicense) renderLicense(lastLicense);
+}
+
+const errText = e => { const m = String(e && e.message || e); const E = t('ERR'); const k = Object.keys(E).find(k => m.includes(k)); return k ? E[k] : m; };
 
 { const ed = new URLSearchParams(location.search).get('ed'); if (ed) { const n = encodeURIComponent('buy.html?ed=' + ed); document.getElementById('goLogin').href = 'login.html?next=' + n; document.getElementById('goSignup').href = 'login.html?mode=signup&next=' + n; } }
 let prices = [], edition = ['starter', 'autoloader'].includes(new URLSearchParams(location.search).get('ed')) ? new URLSearchParams(location.search).get('ed') : 'starter', widgets = null, user = null;
 // 결제 통화: ?cur=usd 로 들어오거나 브라우저 언어가 한국어가 아니면 해외(PayPal)부터 보여 준다
 let currency = (new URLSearchParams(location.search).get('cur') || '').toUpperCase() === 'USD' || (new URLSearchParams(location.search).get('cur') == null && !/^ko/i.test(navigator.language || '')) ? 'USD' : 'KRW';
 let methodWidget = null;
+let wq = Promise.resolve();
+const widgetJob = fn => (wq = wq.then(fn, fn));
 const amountOf = p => (currency === 'USD' ? p.amount_usd : p.amount);
 const money = n => (currency === 'USD' ? usd(n) : won(n));
 
@@ -189,15 +269,15 @@ const money = n => (currency === 'USD' ? usd(n) : won(n));
 // 상품·결제창은 로그인 전에도 보여 준다(결제 버튼을 누를 때 로그인 확인)
 async function initShop() {
   const { data: p, error } = await sb.from('pay_prices').select('*').order('amount');
-  if (error) { $('payMsg').textContent = '가격 정보를 불러오지 못했습니다: ' + error.message; return; }
+  if (error) { $('payMsg').textContent = t('e_price') + error.message; return; }
   prices = p; renderPlans();
   try {
     const toss = TossPayments(CFG.tossClientKey);
     widgets = toss.widgets({ customerKey: TossPayments.ANONYMOUS });
-    await renderMethods();
+    await widgetJob(renderMethods);
     await widgets.renderAgreement({ selector: '#agreement', variantKey: 'AGREEMENT' });
     $('payBtn').disabled = false;
-  } catch (e) { $('payMsg').textContent = '결제창을 불러오지 못했습니다: ' + errText(e); }
+  } catch (e) { $('payMsg').textContent = t('e_widget') + errText(e); }
 }
 
 async function renderMethods() {
@@ -211,37 +291,42 @@ function renderCurs() {
   document.querySelectorAll('#curs .cur').forEach(b => b.classList.toggle('on', b.dataset.cur === currency));
   $('ctryBox').classList.toggle('hide', currency !== 'USD');
 }
-$('country').innerHTML = COUNTRIES.map(([c, n]) => `<option value="${c}">${n}</option>`).join('') + '<option value="">Other — contact support@tapevault.net</option>';
+$('country').innerHTML = COUNTRIES.map(([c, n]) => `<option value="${c}">${n}</option>`).join('') + '<option value=""></option>';
 { const guess = (navigator.language || '').split('-')[1]; if (guess && COUNTRIES.some(([c]) => c === guess.toUpperCase())) $('country').value = guess.toUpperCase(); }
 document.querySelectorAll('#curs .cur').forEach(b => b.onclick = async () => {
   if (b.dataset.cur === currency) return;
   currency = b.dataset.cur; renderCurs(); renderPlans();
-  if (widgets) { try { await renderMethods(); } catch (e) { $('payMsg').textContent = '결제창을 불러오지 못했습니다: ' + errText(e); } }
+  if (widgets) { try { await widgetJob(renderMethods); } catch (e) { $('payMsg').textContent = t('e_widget') + errText(e); } }
   prepareOrder();
 });
 renderCurs();
 
+let lastLicense = null;
+function renderLicense({ l }) {
+  $('who').innerHTML = '<b style="font-size:15px">' + t('my_lic') + '</b> <span style="color:#dfe4f0">· ' + H(user.email) + '</span>';
+  if (!l) { $('current').innerHTML = ''; return; }
+  const kind = t('kind')[l.kind] || l.kind;
+  const ed = l.edition === 'autoloader' ? 'Autoloader' : 'Starter';
+  const expired = l.kind !== 'perpetual' && new Date(l.expires_at) < new Date();
+  const left = Math.ceil((new Date(l.expires_at) - new Date()) / 864e5);
+  const badge = l.status !== 'active' ? `<span class="badge warn">${t('st_susp')}</span>` : expired ? `<span class="badge warn">${t('st_exp')}</span>` : `<span class="badge">${t('st_ok')}</span>`;
+  $('current').innerHTML = `<div class="stat">
+      <div><span>${t('ed')}</span><b>${ed} ${H(kind)}</b>${badge}</div>
+      <div><span>${t('lic_no')}</span><b>${H(l.license_no || '—')}</b></div>
+      <div><span>${t('period')}</span><b>${l.kind === 'perpetual' ? t('unlimited') : H(t('until', String(l.expires_at).slice(0, 10)))}</b>${!expired && l.kind !== 'perpetual' ? `<span>${t('left', left)}</span>` : ''}</div>
+    </div>` + (l.kind === 'paid' && !expired ? `<p class="note">${t('note_paid')}</p>` : l.kind === 'trial' || l.kind === 'beta' ? `<p class="note">${t('note_trial')}</p>` : '');
+}
 async function showBuy(session) {
   user = session.user;
   $('loginCard').classList.add('hide'); $('whoCard').classList.remove('hide');
-  $('who').innerHTML = '<b style="font-size:15px">내 라이선스</b> <span style="color:#dfe4f0">· ' + H(user.email) + '</span>';
   const { data: lic } = await sb.from('licenses').select('license_no,edition,kind,status,expires_at').order('expires_at', { ascending: false }).limit(1);
   const l = lic && lic[0];
+  lastLicense = { l };
+  renderLicense(lastLicense);
   if (l) {
-    const kind = { trial: '체험', beta: '베타', paid: '유료', perpetual: '영구' }[l.kind] || l.kind;
-    const ed = l.edition === 'autoloader' ? 'Autoloader' : 'Starter';
-    const expired = l.kind !== 'perpetual' && new Date(l.expires_at) < new Date();
-    const left = Math.ceil((new Date(l.expires_at) - new Date()) / 864e5);
-    const badge = l.status !== 'active' ? '<span class="badge warn">정지</span>' : expired ? '<span class="badge warn">만료</span>' : '<span class="badge">사용 중</span>';
-    const esc = H;
-    $('current').innerHTML = `<div class="stat">
-        <div><span>에디션</span><b>${ed} ${esc(kind)}</b>${badge}</div>
-        <div><span>라이선스 번호</span><b>${esc(l.license_no || '—')}</b></div>
-        <div><span>사용 기간</span><b>${l.kind === 'perpetual' ? '제한 없음' : esc(String(l.expires_at).slice(0, 10)) + ' 까지'}</b>${!expired && l.kind !== 'perpetual' ? `<span>${left}일 남음</span>` : ''}</div>
-      </div>` + (l.kind === 'paid' && !expired ? '<p class="note">같은 에디션을 구매하면 만료일에서 1년이 늘어납니다.</p>' : l.kind === 'trial' || l.kind === 'beta' ? '<p class="note">아래에서 구매하면 오늘부터 1년 유료 라이선스로 바뀝니다.</p>' : '');
     if (l.kind === 'paid' && new Date(l.expires_at) > new Date() && edition !== l.edition) {
       edition = l.edition;
-      if (prices.length) { renderPlans(); if (widgets) await widgets.setAmount({ currency, value: amountOf(price()) }); }
+      if (prices.length) { renderPlans(); if (widgets) await widgetJob(() => widgets.setAmount({ currency, value: amountOf(price()) })); }
     }
   }
 }
@@ -249,16 +334,16 @@ const price = () => prices.find(x => x.edition === edition) || prices[0];
 function renderPlans() {
   $('plans').innerHTML = prices.map(p => `<div class="plan ${p.edition === edition ? 'on' : ''}" data-ed="${H(p.edition)}">
     <div class="n">${H(p.edition.toUpperCase())}</div>${currency === 'USD'
-      ? `<div class="p">${usd(p.amount_usd)}<span style="font-size:13px;font-weight:400;color:#dfe4f0"> / 1 year</span></div><div class="d">No Korean VAT · 한국 부가세 없음</div>`
-      : `<div class="p">${won(p.supply || p.amount)}<span style="font-size:13px;font-weight:400;color:#dfe4f0"> ${p.supply ? '+ 부가세' : ''}</span></div>
-    ${p.supply ? `<div class="d">결제 금액 ${won(p.amount)} (부가세 ${won(p.amount - p.supply)} 포함)</div>` : ''}`}
-    <div class="d">${H(p.months)}개월 · ${p.edition === 'starter' ? '드라이브 2대까지' : '오토로더·라이브러리, 드라이브 제한 없음'}</div></div>`).join('');
+      ? `<div class="p">${usd(p.amount_usd)}<span style="font-size:13px;font-weight:400;color:#dfe4f0">${t('per_year')}</span></div><div class="d">${t('no_vat')}</div>`
+      : `<div class="p">${won(p.supply || p.amount)}<span style="font-size:13px;font-weight:400;color:#dfe4f0"> ${p.supply ? t('vat_plus') : ''}</span></div>
+    ${p.supply ? `<div class="d">${t('vat_incl', won(p.amount), won(p.amount - p.supply))}</div>` : ''}`}
+    <div class="d">${H(t('months', p.months))} · ${p.edition === 'starter' ? t('ed_starter') : t('ed_auto')}</div></div>`).join('');
   $('plans').querySelectorAll('.plan').forEach(el => el.onclick = async () => {
     edition = el.dataset.ed; renderPlans();
-    if (widgets) await widgets.setAmount({ currency, value: amountOf(price()) });
+    if (widgets) await widgetJob(() => widgets.setAmount({ currency, value: amountOf(price()) }));
     prepareOrder();
   });
-  $('payBtn').textContent = currency === 'USD' ? `Pay ${usd(price().amount_usd)} with PayPal` : `${won(price().amount)} 결제하기`;
+  $('payBtn').textContent = currency === 'USD' ? t('pay_usd', usd(price().amount_usd)) : t('pay_krw', won(price().amount));
 }
 
 $('planToggle').onclick = (e) => { e.preventDefault(); const p = $('planPanel'); p.classList.toggle('hide'); if (!p.classList.contains('hide')) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); };
@@ -277,7 +362,7 @@ async function prepareOrder() {
     const { data: o, error } = await sb.rpc('pay_create_order', { p_edition: ed, p_currency: cur });
     if (error) throw error;
     if (seq !== orderSeq) return;
-    await widgets.setAmount({ currency: o.currency || cur, value: o.amount });   // 서버가 정한 금액·통화로 결제
+    await widgetJob(() => widgets.setAmount({ currency: o.currency || cur, value: o.amount }));   // 서버가 정한 금액·통화로 결제
     if (seq === orderSeq) order = { ...o, edition: ed, currency: o.currency || cur };
   } catch (e) { if (seq === orderSeq) orderErr = e; }
 }
@@ -285,13 +370,13 @@ async function prepareOrder() {
 $('payBtn').onclick = () => {
   $('payMsg').textContent = '';
   if (!user) {
-    $('loginMsg').textContent = '결제하려면 먼저 로그인하거나 회원가입해 주세요.';
+    $('loginMsg').textContent = t('need_login');
     $('loginCard').scrollIntoView({ behavior: 'smooth' });
     return;
   }
   if (orderErr) { $('payMsg').textContent = errText(orderErr); prepareOrder(); return; }
-  if (currency === 'USD' && !$('country').value) { $('payMsg').textContent = 'Please choose your country. If it is not listed, contact support@tapevault.net. / 국가를 선택해 주세요.'; return; }
-  if (!order || order.edition !== edition || order.currency !== currency) { $('payMsg').textContent = '결제를 준비하고 있습니다. 잠시 후 다시 눌러 주세요.'; if (!order) prepareOrder(); return; }
+  if (currency === 'USD' && !$('country').value) { $('payMsg').textContent = t('need_country'); return; }
+  if (!order || order.edition !== edition || order.currency !== currency) { $('payMsg').textContent = t('preparing'); if (!order) prepareOrder(); return; }
   const o = order; order = null;            // 주문번호는 한 번만 사용
   $('payBtn').disabled = true;
   const base = location.origin + location.pathname;
@@ -311,39 +396,43 @@ $('payBtn').onclick = () => {
 async function handleReturn(params, session) {
   const box = $('result'); box.classList.remove('hide');
   if (params.get('result') === 'fail') {
-    box.innerHTML = `<h2>결제가 완료되지 않았습니다</h2><p class="msg"></p><button class="btn" onclick="location.href=location.pathname">다시 시도</button>`;
-    box.querySelector('.msg').textContent = params.get('message') || '결제를 취소했거나 실패했습니다.';
+    box.innerHTML = `<h2>${t('fail_t')}</h2><p class="msg"></p><button class="btn" onclick="location.href=location.pathname">${t('retry')}</button>`;
+    box.querySelector('.msg').textContent = params.get('message') || t('fail_m');
     return false;
   }
-  box.innerHTML = '<h2>결제를 확인하는 중입니다…</h2><p class="note">이 화면을 닫지 마세요.</p>';
-  if (!session) { box.innerHTML = '<h2>로그인이 풀렸습니다</h2><p class="note">다시 로그인하면 결제 확인을 이어서 합니다.</p><a class="btn" style="text-decoration:none" href="login.html?next=' + encodeURIComponent('buy.html' + location.search) + '">로그인</a>'; return false; }
+  box.innerHTML = t('checking');
+  if (!session) { box.innerHTML = t('relogin') + '<a class="btn" style="text-decoration:none" href="login.html?next=' + encodeURIComponent('buy.html' + location.search) + '">' + t('login') + '</a>'; return false; }
   try {
     const r = await fetch(CFG.workerUrl + '/pay/confirm', {
       method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + session.access_token },
       body: JSON.stringify({ paymentKey: params.get('paymentKey'), orderId: params.get('orderId'), amount: Number(params.get('amount')) }),
     });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) throw new Error(j.message || ('오류 ' + r.status));
+    if (!r.ok) throw new Error(j.message || t('err_n', r.status));
     const ed = j.edition === 'autoloader' ? 'Autoloader' : 'Starter';
     box.classList.add('fadein');
-    box.innerHTML = `<div class="done-head"><div class="done-ic">✓</div><div><h2 class="ok" style="margin:0">결제가 완료되었습니다</h2><div class="note" style="margin-top:2px">라이선스가 계정에 바로 적용되었습니다.</div></div></div><dl class="done" style="margin-top:14px">
-      <dt>라이선스</dt><dd>${H(j.license_no)} · ${ed}</dd><dt>사용 기간</dt><dd>${H(String(j.expires_at).slice(0, 10))} 까지</dd>
-      <dt>주문번호</dt><dd>${H(params.get('orderId'))}</dd></dl>
-      <p class="note">앱에 같은 계정으로 로그인하면 바로 적용됩니다. 이미 로그인되어 있다면 앱을 다시 실행해 주세요. 안내 메일을 ${user ? H(user.email) : '계정 이메일'} 로 보냈습니다.</p>
+    const em = user ? H(user.email) : t('acct_email'), L = t('done_links');
+    box.innerHTML = `<div class="done-head"><div class="done-ic">✓</div><div><h2 class="ok" style="margin:0">${t('done_t')}</h2><div class="note" style="margin-top:2px">${t('done_s')}</div></div></div><dl class="done" style="margin-top:14px">
+      <dt>${t('lic')}</dt><dd>${H(j.license_no)} · ${ed}</dd><dt>${t('valid')}</dt><dd>${H(t('until', String(j.expires_at).slice(0, 10)))}</dd>
+      <dt>${t('order')}</dt><dd>${H(params.get('orderId'))}</dd></dl>
+      <p class="note">${t('done_note', em)}</p>
       <div class="steps">
-        <a class="step" href="/#download"><div class="n">1단계</div><b>앱 다운로드 →</b><span>Windows · macOS</span></a>
-        <a class="step" href="how-to-install.html"><div class="n">2단계</div><b>설치 가이드 →</b><span>설치와 첫 실행 방법</span></a>
-        <div class="step"><div class="n">3단계</div><b>같은 계정으로 로그인</b><span>${user ? H(user.email) : '결제한 계정'}</span></div>
+        <a class="step" href="/#download"><div class="n">${t('st1')}</div><b>${t('st1b')}</b><span>${t('st1s')}</span></a>
+        <a class="step" href="how-to-install.html"><div class="n">${t('st2')}</div><b>${t('st2b')}</b><span>${t('st2s')}</span></a>
+        <div class="step"><div class="n">${t('st3')}</div><b>${t('st3b')}</b><span>${user ? H(user.email) : t('paid_acct')}</span></div>
       </div>
-      <div class="links"><a href="buy.html">내 라이선스 보기</a><a href="/">홈으로</a><a href="mailto:support@tapevault.net">문의하기</a><a href="#" style="margin-left:auto;color:#dfe4f0" onclick="document.getElementById('logout').click();return false">로그아웃</a></div>`;
+      <div class="links"><a href="buy.html">${L[0]}</a><a href="/">${L[1]}</a><a href="mailto:support@tapevault.net">${L[2]}</a><a href="#" style="margin-left:auto;color:#dfe4f0" onclick="document.getElementById('logout').click();return false">${L[3]}</a></div>`;
     history.replaceState(null, '', location.pathname);
     return true;
   } catch (e) {
-    box.innerHTML = '<h2>결제 확인 중 문제가 생겼습니다</h2><p class="msg"></p><p class="note">카드 결제가 되었다면 이 화면을 새로고침해 보세요. 계속 안 되면 주문번호와 함께 support@tapevault.net 으로 알려 주세요.</p>';
-    box.querySelector('.msg').textContent = e.message + '\n주문번호: ' + (params.get('orderId') || '');
+    box.innerHTML = t('cerr_t') + '<p class="msg"></p><p class="note">' + t('cerr_note') + '</p>';
+    box.querySelector('.msg').textContent = e.message + '\n' + t('order_no') + ': ' + (params.get('orderId') || '');
     return false;
   }
 }
+
+$('langTg').onclick = () => { const l = LANG === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('tv-lang', l); localStorage.setItem('tv-lang-set', '1'); } catch (e) { /* 저장 불가 */ } applyLang(l); };
+applyLang(typeof tvInitialLang === 'function' ? tvInitialLang() : 'ko');
 
 (async () => {
   const params = new URLSearchParams(location.search);

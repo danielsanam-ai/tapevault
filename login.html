@@ -54,6 +54,7 @@ main{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:5
 .hide{display:none!important}
 footer{border-top:0.5px solid var(--line);padding:18px 16px;font-size:13px;color:var(--dim);text-align:center;line-height:1.8}
 footer a{color:#d3d9e8}
+.lang-tg{background:none;border:0.5px solid var(--line2);color:var(--txt);border-radius:7px;padding:5px 10px;font:inherit;font-size:13px;cursor:pointer;margin-left:12px}
 </style>
 </head>
 <body>
@@ -66,7 +67,7 @@ footer a{color:#d3d9e8}
     </svg>
     <span>Tape<b>Vault</b></span>
   </a>
-  <a class="back" href="/">← 홈으로</a>
+  <span><a class="back" href="/" data-i18n="home">← 홈으로</a><button type="button" class="lang-tg" id="langTg">English</button></span>
 </nav>
 
 <main>
@@ -76,19 +77,19 @@ footer a{color:#d3d9e8}
     <div class="head"><h1 id="title">로그인</h1><p id="subtitle">TapeVault 앱과 같은 계정으로 로그인하세요.</p></div>
     <div class="card">
       <div class="tabs" role="tablist">
-        <button type="button" id="tabLogin" class="on" role="tab">로그인</button>
-        <button type="button" id="tabSignup" role="tab">회원가입</button>
+        <button type="button" id="tabLogin" class="on" role="tab" data-i18n="tab_login">로그인</button>
+        <button type="button" id="tabSignup" role="tab" data-i18n="tab_signup">회원가입</button>
       </div>
       <form id="authForm" novalidate>
-        <div class="field"><label for="email">이메일</label><div class="input"><input id="email" type="email" autocomplete="email" placeholder="name@company.com" required></div></div>
-        <div class="field"><label for="pw">비밀번호</label><div class="input"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" required><button type="button" class="eye" data-for="pw">보기</button></div>
-          <div class="hint hide" id="pwHint">8자 이상, 영문과 숫자를 섞어 주세요.</div></div>
-        <div class="field hide" id="pw2Field"><label for="pw2">비밀번호 확인</label><div class="input"><input id="pw2" type="password" autocomplete="new-password" placeholder="비밀번호 다시 입력"><button type="button" class="eye" data-for="pw2">보기</button></div></div>
-        <div class="row" id="loginRow"><span></span><a href="#" id="toReset">비밀번호를 잊으셨나요?</a></div>
+        <div class="field"><label for="email" data-i18n="email">이메일</label><div class="input"><input id="email" type="email" autocomplete="email" placeholder="name@company.com" required></div></div>
+        <div class="field"><label for="pw" data-i18n="pw">비밀번호</label><div class="input"><input id="pw" type="password" autocomplete="current-password" placeholder="비밀번호" data-i18n-ph="pw" required><button type="button" class="eye" data-for="pw">보기</button></div>
+          <div class="hint hide" id="pwHint" data-i18n="pw_rule">8자 이상, 영문과 숫자를 섞어 주세요.</div></div>
+        <div class="field hide" id="pw2Field"><label for="pw2" data-i18n="pw2">비밀번호 확인</label><div class="input"><input id="pw2" type="password" autocomplete="new-password" placeholder="비밀번호 다시 입력" data-i18n-ph="pw2_ph"><button type="button" class="eye" data-for="pw2">보기</button></div></div>
+        <div class="row" id="loginRow"><span></span><a href="#" id="toReset" data-i18n="forgot">비밀번호를 잊으셨나요?</a></div>
         <div class="agree hide" id="agreeBox">
-          <label class="all"><input type="checkbox" id="agAll"> 모두 동의합니다</label>
-          <label><input type="checkbox" class="ag" required> <span>[필수] <a href="terms-of-service.html" target="_blank" rel="noopener">이용약관</a> 동의</span></label>
-          <label><input type="checkbox" class="ag" required> <span>[필수] <a href="privacy-policy.html" target="_blank" rel="noopener">개인정보 수집·이용</a> 동의</span></label>
+          <label class="all"><input type="checkbox" id="agAll"> <span data-i18n="ag_all">모두 동의합니다</span></label>
+          <label><input type="checkbox" class="ag" required> <span data-i18n="ag_terms">[필수] <a href="terms-of-service.html" target="_blank" rel="noopener">이용약관</a> 동의</span></label>
+          <label><input type="checkbox" class="ag" required> <span data-i18n="ag_privacy">[필수] <a href="privacy-policy.html" target="_blank" rel="noopener">개인정보 수집·이용</a> 동의</span></label>
         </div>
         <button class="btn" type="submit" id="submitBtn">로그인</button>
         <div class="msg" id="msg" role="alert"></div>
@@ -99,25 +100,25 @@ footer a{color:#d3d9e8}
 
   <!-- 비밀번호 찾기 -->
   <section id="resetView" class="hide">
-    <div class="head"><h1>비밀번호 재설정</h1><p>가입한 이메일로 재설정 링크를 보내 드립니다.</p></div>
+    <div class="head"><h1 data-i18n="reset_t">비밀번호 재설정</h1><p data-i18n="reset_s">가입한 이메일로 재설정 링크를 보내 드립니다.</p></div>
     <div class="card">
       <form id="resetForm">
-        <div class="field"><label for="rEmail">이메일</label><div class="input"><input id="rEmail" type="email" autocomplete="email" required></div></div>
-        <button class="btn" type="submit">재설정 링크 보내기</button>
+        <div class="field"><label for="rEmail" data-i18n="email">이메일</label><div class="input"><input id="rEmail" type="email" autocomplete="email" required></div></div>
+        <button class="btn" type="submit" data-i18n="reset_btn">재설정 링크 보내기</button>
         <div class="msg" id="rMsg" role="alert"></div>
       </form>
     </div>
-    <p class="foot"><a href="#" id="backLogin">← 로그인으로 돌아가기</a></p>
+    <p class="foot"><a href="#" id="backLogin" data-i18n="back_login">← 로그인으로 돌아가기</a></p>
   </section>
 
   <!-- 새 비밀번호 (메일 링크로 들어온 경우) -->
   <section id="newPwView" class="hide">
-    <div class="head"><h1>새 비밀번호 설정</h1><p>앞으로 앱과 홈페이지에서 이 비밀번호를 씁니다.</p></div>
+    <div class="head"><h1 data-i18n="newpw_t">새 비밀번호 설정</h1><p data-i18n="newpw_s">앞으로 앱과 홈페이지에서 이 비밀번호를 씁니다.</p></div>
     <div class="card">
       <form id="newPwForm">
-        <div class="field"><label for="nPw">새 비밀번호</label><div class="input"><input id="nPw" type="password" autocomplete="new-password" required><button type="button" class="eye" data-for="nPw">보기</button></div><div class="hint">8자 이상, 영문과 숫자를 섞어 주세요.</div></div>
-        <div class="field"><label for="nPw2">새 비밀번호 확인</label><div class="input"><input id="nPw2" type="password" autocomplete="new-password" required></div></div>
-        <button class="btn" type="submit">비밀번호 변경</button>
+        <div class="field"><label for="nPw" data-i18n="newpw">새 비밀번호</label><div class="input"><input id="nPw" type="password" autocomplete="new-password" required><button type="button" class="eye" data-for="nPw">보기</button></div><div class="hint" data-i18n="pw_rule">8자 이상, 영문과 숫자를 섞어 주세요.</div></div>
+        <div class="field"><label for="nPw2" data-i18n="newpw2">새 비밀번호 확인</label><div class="input"><input id="nPw2" type="password" autocomplete="new-password" required></div></div>
+        <button class="btn" type="submit" data-i18n="newpw_btn">비밀번호 변경</button>
         <div class="msg" id="nMsg" role="alert"></div>
       </form>
     </div>
@@ -125,28 +126,86 @@ footer a{color:#d3d9e8}
 
   <!-- 로그인된 상태: 내 계정 -->
   <section id="accountView" class="hide">
-    <div class="head"><h1>내 계정</h1><p id="accEmail"></p></div>
+    <div class="head"><h1 data-i18n="acc_t">내 계정</h1><p id="accEmail"></p></div>
     <div class="card">
-      <dl class="info" id="accInfo"><dt>라이선스</dt><dd>불러오는 중…</dd></dl>
+      <dl class="info" id="accInfo"></dl>
       <div class="stack">
-        <a class="btn" href="buy.html" id="accBuy" style="text-align:center;text-decoration:none">라이선스 구매 · 연장</a>
-        <a class="btn line" href="/#download" style="text-align:center;text-decoration:none">앱 내려받기</a>
-        <button class="btn line" id="logout" type="button">로그아웃</button>
+        <a class="btn" href="buy.html" id="accBuy" style="text-align:center;text-decoration:none" data-i18n="acc_buy">라이선스 구매 · 연장</a>
+        <a class="btn line" href="/#download" style="text-align:center;text-decoration:none" data-i18n="acc_dl">앱 내려받기</a>
+        <button class="btn line" id="logout" type="button" data-i18n="logout">로그아웃</button>
       </div>
     </div>
-    <p class="foot">문의: <a href="mailto:support@tapevault.net">support@tapevault.net</a></p>
+    <p class="foot"><span data-i18n="contact">문의</span>: <a href="mailto:support@tapevault.net">support@tapevault.net</a></p>
   </section>
 </div>
 </main>
 
-<footer>
+<footer><div id="foot2">
   <a href="refund-policy.html">환불 정책</a> · <a href="terms-of-service.html">이용약관</a> · <a href="privacy-policy.html">개인정보 처리방침</a><br>
   상호: 주식회사 베테랑아이티 · 대표자: 오재화 · 사업자등록번호: 326-86-02786 · 통신판매업 신고번호: 2025-서울서초-3564<br>
   주소: 서울특별시 서초구 서초대로 275, 중앙빌딩 202호25A (서초동) · 전화: 070-8080-4664 · 이메일: <a href="mailto:support@tapevault.net">support@tapevault.net</a>
-</footer>
+</div></footer>
 
+<script src="lang.js"></script>
 <script src="vendor/supabase-js-2.45.4.min.js"></script>
 <script>
+// ── 언어: 한국어 / 영어 (일본어 방문자는 영어로). 처음 언어는 홈페이지와 같은 lang.js 규칙 ──
+const T = {
+  ko: {
+    title: 'TapeVault 로그인', home: '← 홈으로', tab_login: '로그인', tab_signup: '회원가입', email: '이메일', pw: '비밀번호', pw2: '비밀번호 확인', pw2_ph: '비밀번호 다시 입력',
+    pw_rule: '8자 이상, 영문과 숫자를 섞어 주세요.', forgot: '비밀번호를 잊으셨나요?', ag_all: '모두 동의합니다',
+    ag_terms: '[필수] <a href="terms-of-service.html" target="_blank" rel="noopener">이용약관</a> 동의', ag_privacy: '[필수] <a href="privacy-policy.html" target="_blank" rel="noopener">개인정보 수집·이용</a> 동의',
+    reset_t: '비밀번호 재설정', reset_s: '가입한 이메일로 재설정 링크를 보내 드립니다.', reset_btn: '재설정 링크 보내기', back_login: '← 로그인으로 돌아가기',
+    newpw_t: '새 비밀번호 설정', newpw_s: '앞으로 앱과 홈페이지에서 이 비밀번호를 씁니다.', newpw: '새 비밀번호', newpw2: '새 비밀번호 확인', newpw_btn: '비밀번호 변경',
+    acc_t: '내 계정', acc_buy: '라이선스 구매 · 연장', acc_dl: '앱 내려받기', logout: '로그아웃', contact: '문의',
+    login_t: '로그인', login_s: 'TapeVault 앱과 같은 계정으로 로그인하세요.', signup_t: '회원가입', signup_s: '회원가입만 해도 1개월 무료 라이선스를 드립니다.',
+    signup_btn: '가입하기', login_btn: '로그인',
+    foot_login: '계정이 없으신가요? <a href="#" id="footSwitch">회원가입</a> · 회원가입만 해도 1개월 무료 라이선스를 드립니다',
+    foot_signup: '이미 계정이 있으신가요? <a href="#" id="footSwitch">로그인</a>',
+    show: '보기', hide: '숨기기',
+    e_login: '이메일 또는 비밀번호가 맞지 않습니다.', e_confirm: '이메일 인증이 아직 안 됐습니다. 가입 때 받은 메일의 링크를 눌러 주세요.', e_exists: '이미 가입된 이메일입니다. 로그인해 주세요.',
+    e_rate: '시도가 너무 많습니다. 잠시 뒤 다시 해 주세요.', e_email: '이메일 주소를 확인해 주세요.', e_pw: '비밀번호를 입력해 주세요.', e_pw2: '비밀번호 확인이 일치하지 않습니다.', e_agree: '필수 약관에 동의해 주세요.',
+    sent_confirm: e => `${e} 로 인증 메일을 보냈습니다.\n메일의 링크를 누르면 가입이 끝납니다.`, sent_reset: '메일을 보냈습니다. 받은편지함(스팸함 포함)을 확인해 주세요.', pw_changed: '비밀번호를 바꿨습니다.',
+    lic: '라이선스', none: '없음', loading: '불러오는 중…', edition: '에디션', no: '번호', period: '사용 기간', unlimited: '제한 없음', until: d => `${d} 까지`,
+    kind: { trial: '체험', beta: '베타', paid: '유료', perpetual: '영구' }, st_susp: '정지', st_exp: '만료', st_ok: '사용 중',
+    foot2: '<a href="refund-policy.html">환불 정책</a> · <a href="terms-of-service.html">이용약관</a> · <a href="privacy-policy.html">개인정보 처리방침</a><br>상호: 주식회사 베테랑아이티 · 대표자: 오재화 · 사업자등록번호: 326-86-02786 · 통신판매업 신고번호: 2025-서울서초-3564<br>주소: 서울특별시 서초구 서초대로 275, 중앙빌딩 202호25A (서초동) · 전화: 070-8080-4664 · 이메일: <a href="mailto:support@tapevault.net">support@tapevault.net</a>',
+  },
+  en: {
+    title: 'Sign in · TapeVault', home: '← Home', tab_login: 'Sign in', tab_signup: 'Sign up', email: 'Email', pw: 'Password', pw2: 'Confirm password', pw2_ph: 'Enter the password again',
+    pw_rule: 'At least 8 characters, with both letters and numbers.', forgot: 'Forgot your password?', ag_all: 'I agree to all',
+    ag_terms: '[Required] I agree to the <a href="terms-of-service.html" target="_blank" rel="noopener">Terms of Service</a>', ag_privacy: '[Required] I agree to the <a href="privacy-policy.html" target="_blank" rel="noopener">collection and use of personal data</a>',
+    reset_t: 'Reset your password', reset_s: 'We will send a reset link to the email you signed up with.', reset_btn: 'Send reset link', back_login: '← Back to sign in',
+    newpw_t: 'Set a new password', newpw_s: 'Use this password in the app and on the website from now on.', newpw: 'New password', newpw2: 'Confirm new password', newpw_btn: 'Change password',
+    acc_t: 'My account', acc_buy: 'Buy or extend a license', acc_dl: 'Download the app', logout: 'Sign out', contact: 'Contact',
+    login_t: 'Sign in', login_s: 'Use the same account as in the TapeVault app.', signup_t: 'Sign up', signup_s: 'Sign up and get a free one-month license.',
+    signup_btn: 'Create account', login_btn: 'Sign in',
+    foot_login: 'No account yet? <a href="#" id="footSwitch">Sign up</a> · Get a free one-month license just by signing up',
+    foot_signup: 'Already have an account? <a href="#" id="footSwitch">Sign in</a>',
+    show: 'Show', hide: 'Hide',
+    e_login: 'The email or password is incorrect.', e_confirm: 'Your email is not confirmed yet. Click the link in the email we sent when you signed up.', e_exists: 'This email is already registered. Please sign in.',
+    e_rate: 'Too many attempts. Please try again in a moment.', e_email: 'Please check your email address.', e_pw: 'Please enter your password.', e_pw2: 'The passwords do not match.', e_agree: 'Please agree to the required terms.',
+    sent_confirm: e => `We sent a confirmation email to ${e}.\nClick the link in it to finish signing up.`, sent_reset: 'Email sent. Please check your inbox (and spam folder).', pw_changed: 'Your password has been changed.',
+    lic: 'License', none: 'None', loading: 'Loading…', edition: 'Edition', no: 'Number', period: 'Valid until', unlimited: 'No expiry', until: d => d,
+    kind: { trial: 'Trial', beta: 'Beta', paid: 'Paid', perpetual: 'Perpetual' }, st_susp: 'Suspended', st_exp: 'Expired', st_ok: 'Active',
+    foot2: '<a href="refund-policy.html">Refund Policy</a> · <a href="terms-of-service.html">Terms of Service</a> · <a href="privacy-policy.html">Privacy Policy</a><br>Company: Veteran IT Co., Ltd. · CEO: 오재화 · Business Reg. No.: 326-86-02786 · E-commerce Business Reg. No.: 2025-서울서초-3564<br>Address: Jungang Bldg. Unit 202-25A, 275 Seocho-daero, Seocho-gu, Seoul, Republic of Korea · Tel: 070-8080-4664 · Email: <a href="mailto:support@tapevault.net">support@tapevault.net</a>',
+  },
+};
+let LANG = 'ko';
+const t = (k, ...a) => { const v = (T[LANG] && T[LANG][k] !== undefined) ? T[LANG][k] : T.ko[k]; return typeof v === 'function' ? v(...a) : v; };
+function applyLang(l) {
+  LANG = l === 'ko' ? 'ko' : 'en';
+  document.documentElement.lang = LANG;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+  document.getElementById('foot2').innerHTML = t('foot2');
+  document.getElementById('langTg').textContent = LANG === 'ko' ? 'English' : '한국어';
+  document.querySelectorAll('.eye').forEach(b => { const i = document.getElementById(b.dataset.for); b.textContent = i && i.type === 'text' ? t('hide') : t('show'); });
+  if (typeof setMode === 'function' && typeof mode !== 'undefined') setMode(mode, true);
+  if (typeof lastSession !== 'undefined' && lastSession && !document.getElementById('accountView').classList.contains('hide')) showAccount(lastSession);
+}
+document.getElementById('langTg').onclick = () => { const l = LANG === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('tv-lang', l); localStorage.setItem('tv-lang-set', '1'); } catch (e) { /* 저장 불가 */ } applyLang(l); };
+
 const sb = supabase.createClient('https://udqtrnfkaapzgqruurgq.supabase.co', 'sb_publishable_NhIFmUT1GboO1jLTpxFeEg_E3B9W5F0');
 const $ = id => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -160,47 +219,47 @@ let mode = params.get('mode') === 'signup' ? 'signup' : 'login';
 function view(id) { ['authView', 'resetView', 'newPwView', 'accountView'].forEach(v => $(v).classList.toggle('hide', v !== id)); }
 function say(el, text, ok) { el.textContent = text; el.className = 'msg ' + (ok ? 'ok' : 'err'); }
 
-function setMode(m) {
+function setMode(m, keepMsg) {
   mode = m; const s = m === 'signup';
   $('tabLogin').classList.toggle('on', !s); $('tabSignup').classList.toggle('on', s);
-  $('title').textContent = s ? '회원가입' : '로그인';
-  $('subtitle').textContent = s ? '회원가입만 해도 1개월 무료 라이선스를 드립니다.' : 'TapeVault 앱과 같은 계정으로 로그인하세요.';
+  $('title').textContent = s ? t('signup_t') : t('login_t');
+  $('subtitle').textContent = s ? t('signup_s') : t('login_s');
   ['pw2Field', 'agreeBox', 'pwHint'].forEach(id => $(id).classList.toggle('hide', !s));
   $('loginRow').classList.toggle('hide', s);
   $('pw').autocomplete = s ? 'new-password' : 'current-password';
-  $('submitBtn').textContent = s ? '가입하기' : '로그인';
-  $('foot').innerHTML = s ? '이미 계정이 있으신가요? <a href="#" id="footSwitch">로그인</a>' : '계정이 없으신가요? <a href="#" id="footSwitch">회원가입</a> · 회원가입만 해도 1개월 무료 라이선스를 드립니다';
+  $('submitBtn').textContent = s ? t('signup_btn') : t('login_btn');
+  $('foot').innerHTML = s ? t('foot_signup') : t('foot_login');
   $('footSwitch').onclick = e => { e.preventDefault(); setMode(s ? 'login' : 'signup'); };
-  $('msg').textContent = '';
+  if (!keepMsg) $('msg').textContent = '';
 }
 $('tabLogin').onclick = () => setMode('login');
 $('tabSignup').onclick = () => setMode('signup');
-document.querySelectorAll('.eye').forEach(b => b.onclick = () => { const i = $(b.dataset.for); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? '보기' : '숨기기'; });
+document.querySelectorAll('.eye').forEach(b => b.onclick = () => { const i = $(b.dataset.for); i.type = i.type === 'password' ? 'text' : 'password'; b.textContent = i.type === 'password' ? t('show') : t('hide'); });
 $('agAll').onchange = () => document.querySelectorAll('.ag').forEach(c => c.checked = $('agAll').checked);
 document.querySelectorAll('.ag').forEach(c => c.onchange = () => $('agAll').checked = [...document.querySelectorAll('.ag')].every(x => x.checked));
 
 const strong = p => p.length >= 8 && /[a-z]/i.test(p) && /\d/.test(p);
-const authErr = m => /invalid login/i.test(m) ? '이메일 또는 비밀번호가 맞지 않습니다.'
-  : /not confirmed/i.test(m) ? '이메일 인증이 아직 안 됐습니다. 가입 때 받은 메일의 링크를 눌러 주세요.'
-  : /registered|already/i.test(m) ? '이미 가입된 이메일입니다. 로그인해 주세요.'
-  : /rate limit|too many/i.test(m) ? '시도가 너무 많습니다. 잠시 뒤 다시 해 주세요.' : m;
+const authErr = m => /invalid login/i.test(m) ? t('e_login')
+  : /not confirmed/i.test(m) ? t('e_confirm')
+  : /registered|already/i.test(m) ? t('e_exists')
+  : /rate limit|too many/i.test(m) ? t('e_rate') : m;
 
 $('authForm').onsubmit = async e => {
   e.preventDefault();
   const email = $('email').value.trim(), pw = $('pw').value, btn = $('submitBtn');
-  if (!/^\S+@\S+\.\S+$/.test(email)) return say($('msg'), '이메일 주소를 확인해 주세요.');
-  if (!pw) return say($('msg'), '비밀번호를 입력해 주세요.');
+  if (!/^\S+@\S+\.\S+$/.test(email)) return say($('msg'), t('e_email'));
+  if (!pw) return say($('msg'), t('e_pw'));
   if (mode === 'signup') {
-    if (!strong(pw)) return say($('msg'), '비밀번호는 8자 이상, 영문과 숫자를 섞어 주세요.');
-    if (pw !== $('pw2').value) return say($('msg'), '비밀번호 확인이 일치하지 않습니다.');
-    if (![...document.querySelectorAll('.ag')].every(c => c.checked)) return say($('msg'), '필수 약관에 동의해 주세요.');
+    if (!strong(pw)) return say($('msg'), t('pw_rule'));
+    if (pw !== $('pw2').value) return say($('msg'), t('e_pw2'));
+    if (![...document.querySelectorAll('.ag')].every(c => c.checked)) return say($('msg'), t('e_agree'));
   }
   btn.disabled = true; $('msg').textContent = '';
   try {
     if (mode === 'signup') {
       const { data, error } = await sb.auth.signUp({ email, password: pw, options: { emailRedirectTo: location.origin + '/login.html?next=' + encodeURIComponent(signupNext) } });
       if (error) throw error;
-      if (!data.session) { say($('msg'), `${email} 로 인증 메일을 보냈습니다.\n메일의 링크를 누르면 가입이 끝납니다.`, true); return; }
+      if (!data.session) { say($('msg'), t('sent_confirm', email), true); return; }
       location.href = signupNext; return;
     }
     const { data, error } = await sb.auth.signInWithPassword({ email, password: pw });
@@ -216,37 +275,44 @@ $('resetForm').onsubmit = async e => {
   e.preventDefault();
   const { error } = await sb.auth.resetPasswordForEmail($('rEmail').value.trim(), { redirectTo: location.origin + '/login.html?mode=recovery' });
   if (error) return say($('rMsg'), authErr(error.message));
-  say($('rMsg'), '메일을 보냈습니다. 받은편지함(스팸함 포함)을 확인해 주세요.', true);
+  say($('rMsg'), t('sent_reset'), true);
 };
 $('newPwForm').onsubmit = async e => {
   e.preventDefault();
-  if (!strong($('nPw').value)) return say($('nMsg'), '비밀번호는 8자 이상, 영문과 숫자를 섞어 주세요.');
-  if ($('nPw').value !== $('nPw2').value) return say($('nMsg'), '비밀번호 확인이 일치하지 않습니다.');
+  if (!strong($('nPw').value)) return say($('nMsg'), t('pw_rule'));
+  if ($('nPw').value !== $('nPw2').value) return say($('nMsg'), t('e_pw2'));
   const { error } = await sb.auth.updateUser({ password: $('nPw').value });
   if (error) return say($('nMsg'), authErr(error.message));
-  say($('nMsg'), '비밀번호를 바꿨습니다.', true);
+  say($('nMsg'), t('pw_changed'), true);
   setTimeout(async () => { const { data } = await sb.auth.getSession(); if (data.session) done(data.session); }, 900);
 };
 $('logout').onclick = async () => { await sb.auth.signOut(); location.href = 'login.html'; };
 
+let lastSession = null;
 async function done(session) {
   if (next) { location.href = next; return; }
   view('accountView');
+  showAccount(session);
+}
+async function showAccount(session) {
+  lastSession = session;
   $('accEmail').textContent = session.user.email;
+  $('accInfo').innerHTML = `<dt>${t('lic')}</dt><dd>${t('loading')}</dd>`;
   const { data } = await sb.from('licenses').select('license_no,edition,kind,status,expires_at').order('expires_at', { ascending: false }).limit(1);
   const l = data && data[0];
-  if (!l) { $('accInfo').innerHTML = '<dt>라이선스</dt><dd>없음</dd>'; return; }
-  const kind = { trial: '체험', beta: '베타', paid: '유료', perpetual: '영구' }[l.kind] || l.kind;
+  if (!l) { $('accInfo').innerHTML = `<dt>${t('lic')}</dt><dd>${t('none')}</dd>`; return; }
+  const kind = t('kind')[l.kind] || l.kind;
   const expired = l.kind !== 'perpetual' && new Date(l.expires_at) < new Date();
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  $('accInfo').innerHTML = `<dt>에디션</dt><dd>${l.edition === 'autoloader' ? 'Autoloader' : 'Starter'} ${esc(kind)}
-      <span class="badge ${expired || l.status !== 'active' ? 'warn' : ''}">${l.status !== 'active' ? '정지' : expired ? '만료' : '사용 중'}</span></dd>
-    <dt>번호</dt><dd>${esc(l.license_no || '—')}</dd>
-    <dt>사용 기간</dt><dd>${l.kind === 'perpetual' ? '제한 없음' : esc(String(l.expires_at).slice(0, 10)) + ' 까지'}</dd>`;
+  $('accInfo').innerHTML = `<dt>${t('edition')}</dt><dd>${l.edition === 'autoloader' ? 'Autoloader' : 'Starter'} ${esc(kind)}
+      <span class="badge ${expired || l.status !== 'active' ? 'warn' : ''}">${l.status !== 'active' ? t('st_susp') : expired ? t('st_exp') : t('st_ok')}</span></dd>
+    <dt>${t('no')}</dt><dd>${esc(l.license_no || '—')}</dd>
+    <dt>${t('period')}</dt><dd>${l.kind === 'perpetual' ? t('unlimited') : esc(t('until', String(l.expires_at).slice(0, 10)))}</dd>`;
   if (l.kind === 'perpetual') $('accBuy').classList.add('hide');
 }
 
 (async () => {
+  applyLang(typeof tvInitialLang === 'function' ? tvInitialLang() : 'ko');
   setMode(mode);
   sb.auth.onAuthStateChange(ev => { if (ev === 'PASSWORD_RECOVERY') view('newPwView'); });
   if (params.get('mode') === 'recovery' || /type=recovery/.test(location.hash)) { view('newPwView'); return; }
