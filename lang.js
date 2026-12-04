@@ -24,7 +24,8 @@
   window.tvInitialLang = function () {
     var q = null;
     try { q = norm(new URLSearchParams(location.search).get('lang')); } catch (e) {}
-    if (q) { ls('tv-lang-set', '1'); ss('tv-lang-auto', q); return q; }
+    // 주소로 정한 언어는 '직접 고른 값'으로 저장한다 (예전 저장값이 남아 다음 페이지에서 다른 언어로 바뀌지 않게)
+    if (q) { ls('tv-lang', q); ls('tv-lang-set', '1'); ss('tv-lang-auto', q); return q; }
     var saved = norm(ls('tv-lang'));
     if (saved && ls('tv-lang-set') === '1') return saved;
     var auto = norm(ss('tv-lang-auto'));

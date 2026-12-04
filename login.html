@@ -194,6 +194,7 @@ let LANG = 'ko';
 const t = (k, ...a) => { const v = (T[LANG] && T[LANG][k] !== undefined) ? T[LANG][k] : T.ko[k]; return typeof v === 'function' ? v(...a) : v; };
 function applyLang(l) {
   LANG = l === 'ko' ? 'ko' : 'en';
+  try { sessionStorage.setItem('tv-lang-auto', LANG); } catch (e) { /* 저장 불가 */ }   // 결제창·로그인을 다녀와도 같은 언어
   document.documentElement.lang = LANG;
   document.title = t('title');
   document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
