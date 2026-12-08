@@ -67,6 +67,7 @@
   function choose(v) {
     set(KEY, v);
     hide();
+    try { window.dispatchEvent(new CustomEvent('tv-consent', { detail: v })); } catch (e) {}
     if (v === 'granted') { load(); return; }
     clearCookies();
     if (loaded) location.reload();   // 이미 불러온 태그를 멈추려면 새로 고쳐야 한다

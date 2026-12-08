@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://udqtrnfkaapzgqruurgq.supabase.co; base-uri 'self'; object-src 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self' https://udqtrnfkaapzgqruurgq.supabase.co https://support-mail.daniel-sanam.workers.dev; base-uri 'self'; object-src 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <style id="antiClickjack">body{display:none!important}</style>
 <script>if (self === top) { var s = document.getElementById("antiClickjack"); s.parentNode.removeChild(s); } else { top.location = self.location; }</script>
@@ -323,5 +323,6 @@ async function showAccount(session) {
   if (data.session) done(data.session);
 })();
 </script>
+<script src="track.js" defer></script>
 </body>
 </html>
