@@ -77,7 +77,7 @@
         if (en.isIntersecting && !seen[id]) { seen[id] = 1; send('view', { hash: '#' + id }); }
       });
     }, { threshold: 0.4 });
-    ['pricing', 'download', 'features', 'faq'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    ['pricing', 'download', 'features', 'care', 'faq'].forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
   }
 
   // ── 머문 시간(화면에 보이던 시간)·스크롤 ──

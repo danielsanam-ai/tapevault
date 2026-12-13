@@ -329,6 +329,36 @@ footer{padding:40px 48px;border-top:0.5px solid #313a54;background:#1d2027}
   .setup-pin b{width:18px;height:18px;font-size:11px}
 }
 @media (prefers-reduced-motion:reduce){.setup-pin b{animation:none}}
+/* LTO drive care */
+.hero-care{display:flex;align-items:flex-start;gap:14px;max-width:640px;margin:-14px auto 34px;padding:16px 20px;text-align:left;background:#222e4a;border:1px solid #335788;border-radius:12px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.hero-care:hover{border-color:#7db2ff;transform:translateY(-1px)}
+.hero-care-ico{font-size:28px;line-height:1.1;flex-shrink:0}
+.hero-care-txt{display:block;min-width:0}
+.hero-care-txt b{display:block;font-size:17px;font-weight:800;color:#ffffff;margin-bottom:3px}
+.hero-care-txt span{display:block;font-size:13.5px;line-height:1.65;color:#dfe4f0}
+.hero-care-txt em{display:inline-block;margin-top:6px;font-style:normal;font-size:13px;font-weight:700;color:#7db2ff}
+.care-sec{padding:72px 48px;border-bottom:0.5px solid #313a54}
+.care-head{text-align:center;margin-bottom:36px}
+.care-head .sec-sub{max-width:640px;margin:0 auto}
+.care-wrap{max-width:1000px;margin:0 auto}
+.care-g{font-size:16px;font-weight:700;color:#ffffff;margin:28px 0 14px;padding-left:12px;border-left:3px solid #f5a623}
+.care-g:first-child{margin-top:0}
+.care-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.care-item{display:flex;gap:14px;background:#2a2e37;border:0.5px solid #424857;border-radius:10px;padding:18px 20px;transition:border-color .2s}
+.care-item:hover{border-color:#546073}
+.care-no{flex:none;width:26px;height:26px;border-radius:50%;background:#f5a623;color:#111318;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.care-body{min-width:0}
+.care-t{font-size:15px;font-weight:700;color:#ffffff;margin-bottom:5px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.care-d{font-size:13.5px;line-height:1.7;color:#dfe4f0}
+.care-tag{font-size:11px;font-weight:700;color:#7db2ff;border:1px solid #335788;border-radius:10px;padding:1px 8px;white-space:nowrap}
+.care-note{margin-top:22px;font-size:12px;line-height:1.7;color:#aab4ce;text-align:center}
+.care-more{margin-top:10px;text-align:center;font-size:14px}
+.care-more a{color:#7db2ff;font-weight:700;text-decoration:none}.care-more a:hover{text-decoration:underline}
+@media (max-width:860px){
+  .hero-care{margin:-8px auto 28px;padding:14px 16px}
+  .care-sec{padding:48px 20px}
+  .care-grid{grid-template-columns:1fr}
+}
 </style>
 <script src="lang.js"></script>
 </head>
@@ -391,6 +421,14 @@ footer{padding:40px 48px;border-top:0.5px solid #313a54;background:#1d2027}
     <span data-i18n="hero_p2">LTO-5 to LTO-9</span>
     <span data-i18n="hero_p3">Broadcast · Medical · Defense · Education</span>
   </div>
+  <a class="hero-care" href="#care">
+    <span class="hero-care-ico" aria-hidden="true">🛡️</span>
+    <span class="hero-care-txt">
+      <b data-i18n="hc_t">LTO Drive Care</b>
+      <span data-i18n="hc_d">TapeVault looks after your drive and tapes while you work: gentler writing, safe eject and shutdown, and a saved tape index — 10 safeguards in all.</span>
+      <em data-i18n="hc_more">See all 10 →</em>
+    </span>
+  </a>
   <div class="hero-btns">
     <button class="btn-hero-main" data-i18n="hero_btn1" onclick="showDownloadWarning()">⬇ Download (1-month trial)</button>
     <button class="btn-hero-ghost" data-i18n="hero_btn2" onclick="document.getElementById('gui').scrollIntoView({behavior:'smooth'})">▶ See how it works</button>
@@ -658,6 +696,34 @@ footer{padding:40px 48px;border-top:0.5px solid #313a54;background:#1d2027}
     <div class="feat"><div class="feat-ico">🔒</div><div class="feat-title" data-i18n="f7_t">Air-Gapped Operation</div><div class="feat-desc" data-i18n="f7_d">Works fully offline after activation — your catalog and files stay on your computer and tapes, never in the cloud. Offline license files are available for air-gapped sites.</div></div>
     <div class="feat"><div class="feat-ico">✅</div><div class="feat-title" data-i18n="f8_t">Checksum Verification</div><div class="feat-desc" data-i18n="f8_d">Every file gets an xxHash64 checksum, with MD5 calculated alongside for delivery. After writing, each file is read back from tape and compared.</div></div>
     <div class="feat"><div class="feat-ico">🌐</div><div class="feat-title" data-i18n="f9_t">Korean & English UI</div><div class="feat-desc" data-i18n="f9_d">The app interface is available in Korean and English. This website is available in English, Korean, and Japanese.</div></div>
+  </div>
+</section>
+
+<section class="care-sec" id="care">
+  <div class="care-head">
+    <div class="sec-label" data-i18n="care_label">LTO Drive Care</div>
+    <div class="sec-title" data-i18n="care_title">Care for your drive and tapes, built in</div>
+    <p class="sec-sub" data-i18n="care_sub">LTO drives and tapes are expensive and easy to mishandle. TapeVault watches over them while you write, verify and eject.</p>
+  </div>
+  <div class="care-wrap">
+    <h3 class="care-g" data-i18n="care_g1">Gentler on the tape and the head</h3>
+    <div class="care-grid">
+      <div class="care-item"><div class="care-no">1</div><div class="care-body"><div class="care-t"><span data-i18n="ci1_t">Shoeshine Protection</span></div><div class="care-d" data-i18n="ci1_d">Files from slow external or network disks are received on an SSD buffer first, then written to tape — so the tape does not keep stopping and starting while a file is written.</div></div></div>
+      <div class="care-item"><div class="care-no">2</div><div class="care-body"><div class="care-t"><span data-i18n="ci2_t">Batch verification for large files</span></div><div class="care-d" data-i18n="ci2_d">Files of 256 MB or more are verified together instead of being read back one by one. This speeds up writing and cuts the back-and-forth positioning of the tape.</div></div></div>
+      <div class="care-item"><div class="care-no">3</div><div class="care-body"><div class="care-t"><span data-i18n="ci3_t">Continuous writing of small files</span></div><div class="care-d" data-i18n="ci3_d">The preparation time between files dropped from 97 ms to 6 ms (emulator measurement), so folders with many small files are written with far fewer pauses.</div></div></div>
+      <div class="care-item"><div class="care-no">4</div><div class="care-body"><div class="care-t"><span data-i18n="ci4_t">Cleaning guidance and cleaning tapes</span><span class="care-tag" data-i18n="care_tag_lib">AutoLoader · Windows</span></div><div class="care-d" data-i18n="ci4_d">If verification fails, TapeVault points to possible head contamination and suggests a cleaning cartridge. With a tape library, it can recognize a cleaning tape and load it into the drive.</div></div></div>
+    </div>
+    <h3 class="care-g" data-i18n="care_g2">Safe handling of drives and tapes</h3>
+    <div class="care-grid">
+      <div class="care-item"><div class="care-no">5</div><div class="care-body"><div class="care-t"><span data-i18n="ci5_t">Eject blocked while writing</span></div><div class="care-d" data-i18n="ci5_d">A tape that is being written cannot be ejected. TapeVault stops the eject and tells you why.</div></div></div>
+      <div class="care-item"><div class="care-no">6</div><div class="care-body"><div class="care-t"><span data-i18n="ci6_t">Safe shutdown</span></div><div class="care-d" data-i18n="ci6_d">When you close the app, it finishes the file being written before quitting (waiting up to 60 seconds).</div></div></div>
+      <div class="care-item"><div class="care-no">7</div><div class="care-body"><div class="care-t"><span data-i18n="ci7_t">LTFS index saved</span></div><div class="care-d" data-i18n="ci7_d">When writing ends, the index is written to the tape, so a file is never shown as "written" without being on the tape. On eject, the index is saved, the tape is rewound and then ejected.</div></div></div>
+      <div class="care-item"><div class="care-no">8</div><div class="care-body"><div class="care-t"><span data-i18n="ci8_t">Stuck-drive detection and reconnect</span></div><div class="care-d" data-i18n="ci8_d">An unresponsive drive is reported. If a dropped connection comes back, the files written so far are verified again.</div></div></div>
+      <div class="care-item"><div class="care-no">9</div><div class="care-body"><div class="care-t"><span data-i18n="ci9_t">Buffer space check before writing</span></div><div class="care-d" data-i18n="ci9_d">If the buffer does not have enough free space, you are told before writing starts.</div></div></div>
+      <div class="care-item"><div class="care-no">10</div><div class="care-body"><div class="care-t"><span data-i18n="ci10_t">Ejected tapes are not pulled back in</span><span class="care-tag" data-i18n="care_tag_mac">macOS only</span></div><div class="care-d" data-i18n="ci10_d">A tape you have ejected is not loaded again by the Mac, even if it is still sitting in the drive slot. (On Windows, IBM SDE handles mounting, so this does not apply.)</div></div></div>
+    </div>
+    <p class="care-note" data-i18n="care_note">These are feature descriptions, not a guarantee of tape life or of a specific reduction in wear. Timing figures were measured on TapeVault's drive emulator.</p>
+    <p class="care-more"><a href="manual.html" data-i18n="care_more">Read the user manual →</a></p>
   </div>
 </section>
 
@@ -932,6 +998,38 @@ function proceedDownload() {
 
 const T = {
   en: {
+    hc_t:'LTO Drive Care',
+    hc_d:'TapeVault looks after your drive and tapes while you work: gentler writing, safe eject and shutdown, and a saved tape index — 10 safeguards in all.',
+    hc_more:'See all 10 →',
+    care_label:'LTO Drive Care',
+    care_title:'Care for your drive and tapes, built in',
+    care_sub:'LTO drives and tapes are expensive and easy to mishandle. TapeVault watches over them while you write, verify and eject.',
+    care_g1:'Gentler on the tape and the head',
+    care_g2:'Safe handling of drives and tapes',
+    care_tag_lib:'AutoLoader · Windows',
+    care_tag_mac:'macOS only',
+    care_note:'These are feature descriptions, not a guarantee of tape life or of a specific reduction in wear. Timing figures were measured on TapeVault\'s drive emulator.',
+    care_more:'Read the user manual →',
+    ci1_t:'Shoeshine Protection',
+    ci1_d:'Files from slow external or network disks are received on an SSD buffer first, then written to tape — so the tape does not keep stopping and starting while a file is written.',
+    ci2_t:'Batch verification for large files',
+    ci2_d:'Files of 256 MB or more are verified together instead of being read back one by one. This speeds up writing and cuts the back-and-forth positioning of the tape.',
+    ci3_t:'Continuous writing of small files',
+    ci3_d:'The preparation time between files dropped from 97 ms to 6 ms (emulator measurement), so folders with many small files are written with far fewer pauses.',
+    ci4_t:'Cleaning guidance and cleaning tapes',
+    ci4_d:'If verification fails, TapeVault points to possible head contamination and suggests a cleaning cartridge. With a tape library, it can recognize a cleaning tape and load it into the drive.',
+    ci5_t:'Eject blocked while writing',
+    ci5_d:'A tape that is being written cannot be ejected. TapeVault stops the eject and tells you why.',
+    ci6_t:'Safe shutdown',
+    ci6_d:'When you close the app, it finishes the file being written before quitting (waiting up to 60 seconds).',
+    ci7_t:'LTFS index saved',
+    ci7_d:'When writing ends, the index is written to the tape, so a file is never shown as "written" without being on the tape. On eject, the index is saved, the tape is rewound and then ejected.',
+    ci8_t:'Stuck-drive detection and reconnect',
+    ci8_d:'An unresponsive drive is reported. If a dropped connection comes back, the files written so far are verified again.',
+    ci9_t:'Buffer space check before writing',
+    ci9_d:'If the buffer does not have enough free space, you are told before writing starts.',
+    ci10_t:'Ejected tapes are not pulled back in',
+    ci10_d:'A tape you have ejected is not loaded again by the Mac, even if it is still sitting in the drive slot. (On Windows, IBM SDE handles mounting, so this does not apply.)',
     su_label:'Setup at a glance',
     su_title:'This is what a TapeVault setup looks like',
     su_sub:'TapeVault is a program you install on a PC or Mac. It drives your LTO tape hardware and remembers which file is on which tape.',
@@ -1048,6 +1146,38 @@ const T = {
     dl_or:'or', dl_mac_btn:'🍎 Download for macOS (Apple Silicon)', dl_mac_note:'v1.3.1 · Apple Silicon (M1 or later) · ~116 MB'
   },
   ko: {
+    hc_t:'LTO 드라이브 케어',
+    hc_d:'작업하는 동안 TapeVault가 드라이브와 테이프를 보살핍니다. 부드러운 기록, 안전한 꺼내기·종료, 테이프 인덱스 저장까지 10가지 기능을 담았습니다.',
+    hc_more:'10가지 모두 보기 →',
+    care_label:'LTO 드라이브 케어',
+    care_title:'드라이브와 테이프를 지켜 주는 10가지',
+    care_sub:'LTO 드라이브와 테이프는 값비싸고 다루기 까다롭습니다. TapeVault는 기록하고, 검증하고, 꺼내는 내내 이를 살핍니다.',
+    care_g1:'테이프·헤드의 부담을 줄이는 기능',
+    care_g2:'드라이브·테이프를 안전하게 다루는 기능',
+    care_tag_lib:'Autoloader · Windows',
+    care_tag_mac:'macOS 전용',
+    care_note:'기능 설명이며, 테이프·헤드의 수명이나 마모가 줄어드는 정도를 수치로 보장하는 것은 아닙니다. 시간 수치는 TapeVault 드라이브 에뮬레이터에서 측정한 값입니다.',
+    care_more:'사용자 매뉴얼에서 자세히 보기 →',
+    ci1_t:'Shoeshine Protection (SSP)',
+    ci1_d:'느린 외장·네트워크 디스크의 원본을 SSD 버퍼로 먼저 받은 뒤 테이프에 씁니다. 그래서 파일을 쓰는 동안 테이프가 멈췄다 섰다 하지 않습니다.',
+    ci2_t:'큰 파일 묶음 검증',
+    ci2_d:'256MB 이상 파일은 파일마다 바로 되읽지 않고 모아서 검증합니다. 기록 속도가 빨라지고, 테이프가 앞뒤로 오가는 위치 이동이 줄어듭니다.',
+    ci3_t:'작은 파일 연속 기록',
+    ci3_d:'파일 사이 준비 시간을 97ms에서 6ms로 줄였습니다(에뮬레이터 측정). 작은 파일이 많아도 기록이 덜 끊깁니다.',
+    ci4_t:'클리닝 안내·클리닝 테이프 처리',
+    ci4_d:'검증이 실패하면 헤드 오염 가능성과 클리닝 카트리지 사용을 안내합니다. 라이브러리에서는 클리닝 테이프를 알아보고 드라이브에 넣을 수 있습니다.',
+    ci5_t:'기록 중 꺼내기 차단',
+    ci5_d:'쓰고 있는 테이프는 꺼내기를 막고 이유를 안내합니다.',
+    ci6_t:'안전 종료',
+    ci6_d:'앱을 닫으면 지금 쓰는 파일을 끝낸 뒤에 종료합니다(최대 60초 대기).',
+    ci7_t:'LTFS 인덱스 저장',
+    ci7_d:'기록이 끝나면 인덱스를 테이프에 써서, "기록됨"인데 테이프에 없는 파일이 생기지 않게 합니다. 꺼낼 때도 인덱스를 저장하고 되감은 뒤 배출합니다.',
+    ci8_t:'멈춘 드라이브 감지·다시 연결',
+    ci8_d:'응답 없는 드라이브를 알려 주고, 연결이 끊겼다 돌아오면 기록한 파일을 다시 검증합니다.',
+    ci9_t:'기록 전 버퍼 여유 확인',
+    ci9_d:'버퍼 공간이 모자라면 기록을 시작하기 전에 알려 줍니다.',
+    ci10_t:'꺼낸 테이프를 다시 끌어들이지 않기',
+    ci10_d:'꺼낸 테이프가 드라이브 입구에 걸려 있어도 Mac이 다시 로드하지 않습니다. (Windows는 IBM SDE가 마운트를 맡아 해당되지 않습니다.)',
     su_label:'구성 한눈에 보기',
     su_title:'TapeVault는 이렇게 쓰입니다',
     su_sub:'TapeVault는 PC·Mac에 설치하는 프로그램입니다. LTO 테이프 장비를 제어하고, 어떤 파일이 어느 테이프에 있는지 기억합니다.',
@@ -1164,6 +1294,38 @@ const T = {
     dl_or:'또는', dl_mac_btn:'🍎 macOS용 다운로드 (Apple Silicon)', dl_mac_note:'v1.3.1 · Apple Silicon(M1 이후) · ~116 MB'
   },
   ja: {
+    hc_t:'LTOドライブケア',
+    hc_d:'作業中はTapeVaultがドライブとテープを見守ります。やさしい書き込み、安全な取り出し・終了、テープのインデックス保存まで、10の機能を搭載しています。',
+    hc_more:'10の機能をすべて見る →',
+    care_label:'LTOドライブケア',
+    care_title:'ドライブとテープを守る10の機能',
+    care_sub:'LTOドライブとテープは高価で、扱いにも気を使います。TapeVaultは書き込み・検証・取り出しの間、これらを見守ります。',
+    care_g1:'テープとヘッドへの負担を減らす機能',
+    care_g2:'ドライブとテープを安全に扱う機能',
+    care_tag_lib:'AutoLoader · Windows',
+    care_tag_mac:'macOSのみ',
+    care_note:'機能の説明であり、テープやヘッドの寿命、摩耗の低減度合いを数値で保証するものではありません。時間の数値はTapeVaultのドライブエミュレーターでの測定値です。',
+    care_more:'ユーザーマニュアルで詳しく見る →',
+    ci1_t:'Shoeshine Protection（SSP）',
+    ci1_d:'低速な外付け・ネットワークディスクの元ファイルを、まずSSDバッファーに受けてからテープに書き込みます。ファイルの書き込み中にテープが停止と再開を繰り返しません。',
+    ci2_t:'大容量ファイルのまとめ検証',
+    ci2_d:'256MB以上のファイルは、1つずつ読み戻さず、まとめて検証します。書き込みが速くなり、テープが前後に移動する回数も減ります。',
+    ci3_t:'小さなファイルの連続書き込み',
+    ci3_d:'ファイル間の準備時間を97msから6msに短縮しました（エミュレーター測定）。小さなファイルが大量にあっても、書き込みの中断が少なくなります。',
+    ci4_t:'クリーニングの案内とクリーニングテープ',
+    ci4_d:'検証に失敗すると、ヘッドの汚れの可能性とクリーニングカートリッジの使用を案内します。ライブラリでは、クリーニングテープを認識してドライブに入れることができます。',
+    ci5_t:'書き込み中の取り出しをブロック',
+    ci5_d:'書き込み中のテープは取り出せないようにし、理由を案内します。',
+    ci6_t:'安全な終了',
+    ci6_d:'アプリを閉じると、書き込み中のファイルを終えてから終了します（最大60秒待機）。',
+    ci7_t:'LTFSインデックスの保存',
+    ci7_d:'書き込みが終わるとインデックスをテープに書き込み、「書き込み済み」なのにテープにないファイルが生じないようにします。取り出し時もインデックスを保存し、巻き戻してから排出します。',
+    ci8_t:'停止したドライブの検出と再接続',
+    ci8_d:'応答のないドライブを通知し、接続が切れてから復帰した場合は、書き込み済みのファイルを再検証します。',
+    ci9_t:'書き込み前のバッファー容量チェック',
+    ci9_d:'バッファーの空き容量が足りない場合は、書き込みを始める前にお知らせします。',
+    ci10_t:'取り出したテープを再度読み込まない',
+    ci10_d:'取り出したテープがドライブの差込口に残っていても、Macが再度読み込むことはありません。（WindowsではIBM SDEがマウントを担当するため、該当しません。）',
     su_label:'構成をひと目で',
     su_title:'TapeVaultの使用イメージ',
     su_sub:'TapeVaultはPC・Macにインストールするプログラムです。LTOテープ機器を制御し、どのファイルがどのテープにあるかを記憶します。',
