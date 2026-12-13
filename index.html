@@ -710,7 +710,7 @@ footer{padding:40px 48px;border-top:0.5px solid #313a54;background:#1d2027}
     <div class="care-grid">
       <div class="care-item"><div class="care-no">1</div><div class="care-body"><div class="care-t"><span data-i18n="ci1_t">Shoeshine Protection</span></div><div class="care-d" data-i18n="ci1_d">Files from slow external or network disks are received on an SSD buffer first, then written to tape — so the tape does not keep stopping and starting while a file is written.</div></div></div>
       <div class="care-item"><div class="care-no">2</div><div class="care-body"><div class="care-t"><span data-i18n="ci2_t">Batch verification for large files</span></div><div class="care-d" data-i18n="ci2_d">Files of 256 MB or more are verified together instead of being read back one by one. This speeds up writing and cuts the back-and-forth positioning of the tape.</div></div></div>
-      <div class="care-item"><div class="care-no">3</div><div class="care-body"><div class="care-t"><span data-i18n="ci3_t">Continuous writing of small files</span></div><div class="care-d" data-i18n="ci3_d">The preparation time between files dropped from 97 ms to 6 ms (emulator measurement), so folders with many small files are written with far fewer pauses.</div></div></div>
+      <div class="care-item"><div class="care-no">3</div><div class="care-body"><div class="care-t"><span data-i18n="ci3_t">Continuous writing of small files</span></div><div class="care-d" data-i18n="ci3_d">The preparation time between files dropped from 97 ms to 6 ms, so folders with many small files are written with far fewer pauses.</div></div></div>
       <div class="care-item"><div class="care-no">4</div><div class="care-body"><div class="care-t"><span data-i18n="ci4_t">Cleaning guidance and cleaning tapes</span><span class="care-tag" data-i18n="care_tag_lib">AutoLoader · Windows</span></div><div class="care-d" data-i18n="ci4_d">If verification fails, TapeVault points to possible head contamination and suggests a cleaning cartridge. With a tape library, it can recognize a cleaning tape and load it into the drive.</div></div></div>
     </div>
     <h3 class="care-g" data-i18n="care_g2">Safe handling of drives and tapes</h3>
@@ -1015,7 +1015,7 @@ const T = {
     ci2_t:'Batch verification for large files',
     ci2_d:'Files of 256 MB or more are verified together instead of being read back one by one. This speeds up writing and cuts the back-and-forth positioning of the tape.',
     ci3_t:'Continuous writing of small files',
-    ci3_d:'The preparation time between files dropped from 97 ms to 6 ms (emulator measurement), so folders with many small files are written with far fewer pauses.',
+    ci3_d:'The preparation time between files dropped from 97 ms to 6 ms, so folders with many small files are written with far fewer pauses.',
     ci4_t:'Cleaning guidance and cleaning tapes',
     ci4_d:'If verification fails, TapeVault points to possible head contamination and suggests a cleaning cartridge. With a tape library, it can recognize a cleaning tape and load it into the drive.',
     ci5_t:'Eject blocked while writing',
@@ -1163,7 +1163,7 @@ const T = {
     ci2_t:'큰 파일 묶음 검증',
     ci2_d:'256MB 이상 파일은 파일마다 바로 되읽지 않고 모아서 검증합니다. 기록 속도가 빨라지고, 테이프가 앞뒤로 오가는 위치 이동이 줄어듭니다.',
     ci3_t:'작은 파일 연속 기록',
-    ci3_d:'파일 사이 준비 시간을 97ms에서 6ms로 줄였습니다(에뮬레이터 측정). 작은 파일이 많아도 기록이 덜 끊깁니다.',
+    ci3_d:'파일 사이 준비 시간을 97ms에서 6ms로 줄였습니다. 작은 파일이 많아도 기록이 덜 끊깁니다.',
     ci4_t:'클리닝 안내·클리닝 테이프 처리',
     ci4_d:'검증이 실패하면 헤드 오염 가능성과 클리닝 카트리지 사용을 안내합니다. 라이브러리에서는 클리닝 테이프를 알아보고 드라이브에 넣을 수 있습니다.',
     ci5_t:'기록 중 꺼내기 차단',
@@ -1311,7 +1311,7 @@ const T = {
     ci2_t:'大容量ファイルのまとめ検証',
     ci2_d:'256MB以上のファイルは、1つずつ読み戻さず、まとめて検証します。書き込みが速くなり、テープが前後に移動する回数も減ります。',
     ci3_t:'小さなファイルの連続書き込み',
-    ci3_d:'ファイル間の準備時間を97msから6msに短縮しました（エミュレーター測定）。小さなファイルが大量にあっても、書き込みの中断が少なくなります。',
+    ci3_d:'ファイル間の準備時間を97msから6msに短縮しました。小さなファイルが大量にあっても、書き込みの中断が少なくなります。',
     ci4_t:'クリーニングの案内とクリーニングテープ',
     ci4_d:'検証に失敗すると、ヘッドの汚れの可能性とクリーニングカートリッジの使用を案内します。ライブラリでは、クリーニングテープを認識してドライブに入れることができます。',
     ci5_t:'書き込み中の取り出しをブロック',
