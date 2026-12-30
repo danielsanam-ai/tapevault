@@ -296,12 +296,14 @@ function renderCurs() {
 }
 $('country').innerHTML = COUNTRIES.map(([c, n]) => `<option value="${c}">${n}</option>`).join('') + '<option value=""></option>';
 { const guess = (navigator.language || '').split('-')[1]; if (guess && COUNTRIES.some(([c]) => c === guess.toUpperCase())) $('country').value = guess.toUpperCase(); }
-document.querySelectorAll('#curs .cur').forEach(b => b.onclick = async () => {
-  if (b.dataset.cur === currency) return;
-  currency = b.dataset.cur; renderCurs(); renderPlans();
+let curChosen = curParam === 'USD' || curParam === 'KRW';   // 주소로 정했거나 직접 눌러 고른 통화는 언어를 바꿔도 유지
+async function setCurrency(c) {
+  if (c === currency) return;
+  currency = c; renderCurs(); renderPlans();
   if (widgets) { try { await widgetJob(renderMethods); } catch (e) { $('payMsg').textContent = t('e_widget') + errText(e); } }
   prepareOrder();
-});
+}
+document.querySelectorAll('#curs .cur').forEach(b => b.onclick = () => { curChosen = true; setCurrency(b.dataset.cur); });
 renderCurs();
 
 let lastLicense = null;
@@ -455,7 +457,7 @@ async function handleReturn(params, session) {
   }
 }
 
-$('langTg').onclick = () => { const l = LANG === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('tv-lang', l); localStorage.setItem('tv-lang-set', '1'); } catch (e) { /* 저장 불가 */ } applyLang(l); };
+$('langTg').onclick = () => { const l = LANG === 'ko' ? 'en' : 'ko'; try { localStorage.setItem('tv-lang', l); localStorage.setItem('tv-lang-set', '1'); } catch (e) { /* 저장 불가 */ } applyLang(l); if (!curChosen) setCurrency(l === 'ko' ? 'KRW' : 'USD'); };
 applyLang(typeof tvInitialLang === 'function' ? tvInitialLang() : 'ko');
 
 (async () => {

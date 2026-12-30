@@ -1457,11 +1457,6 @@ function applyLang(lang) {
   if (demoThumb) demoThumb.src = lang === 'ko' ? 'img/demo-thumb.jpg' : 'img/demo-thumb-en.jpg';
   const heroShot = document.getElementById('hero-shot');
   if (heroShot) heroShot.src = lang === 'ko' ? 'img/screen-app.png' : 'img/screen-app-en.png';
-  document.querySelectorAll('.pc-buy').forEach(a => {
-    const u = new URL(a.getAttribute('href'), location.href);
-    if (lang === 'ko') u.searchParams.delete('cur'); else u.searchParams.set('cur', 'usd');
-    a.setAttribute('href', u.pathname.split('/').pop() + u.search);
-  });
   localStorage.setItem('tv-lang', lang);
 }
 
