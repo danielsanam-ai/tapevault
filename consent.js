@@ -3,7 +3,8 @@
  * 그 밖의 지역(한국 등)은 배너 없이 바로 불러오고, 푸터의 "쿠키 설정"에서 언제든 끌 수 있다.
  * 거부한 경우에는 Google 로 어떤 요청도 보내지 않고 쿠키도 만들지 않는다.
  * 선택은 localStorage 'tv-consent' ('granted' | 'denied') 에 저장하고, 푸터의 "쿠키 설정" 링크로 언제든 바꿀 수 있다.
- * 로그인·구매 페이지에는 넣지 않는다(계정·결제 정보가 있는 화면). */
+ * 로그인·구매 페이지에는 넣지 않는다(계정·결제 정보가 있는 화면).
+ * 예외: buy.html 은 결제가 끝나 결제창이 사라진 완료 화면에서만 이 파일을 불러 구매 전환을 보낸다(buy.html 의 reportPurchase). */
 (function () {
   var GTM_ID = 'GTM-PSCRJSDG', ADS_ID = 'AW-18561496445', KEY = 'tv-consent', loaded = false, bar = null, link = null;
 
