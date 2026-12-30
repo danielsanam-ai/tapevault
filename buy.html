@@ -258,8 +258,10 @@ const errText = e => { const m = String(e && e.message || e); const E = t('ERR')
 
 { const ed = new URLSearchParams(location.search).get('ed'); if (ed) { const n = encodeURIComponent('buy.html?ed=' + ed); document.getElementById('goLogin').href = 'login.html?next=' + n; document.getElementById('goSignup').href = 'login.html?mode=signup&next=' + n; } }
 let prices = [], edition = ['starter', 'autoloader'].includes(new URLSearchParams(location.search).get('ed')) ? new URLSearchParams(location.search).get('ed') : 'starter', widgets = null, user = null;
-// 결제 통화: ?cur=usd 로 들어오거나 브라우저 언어가 한국어가 아니면 해외(PayPal)부터 보여 준다
-let currency = (new URLSearchParams(location.search).get('cur') || '').toUpperCase() === 'USD' || (new URLSearchParams(location.search).get('cur') == null && !/^ko/i.test(navigator.language || '')) ? 'USD' : 'KRW';
+// 결제 통화: ?cur=usd|krw 가 있으면 그대로, 없으면 화면 언어를 따른다(한국어 화면=원화 카드, 그 외=해외 PayPal 달러).
+// 한국어 브라우저로 영어 화면을 볼 때도 결제창이 한국 카드 목록으로 열리지 않도록 브라우저 언어가 아니라 화면 언어를 기준으로 한다.
+const curParam = (new URLSearchParams(location.search).get('cur') || '').toUpperCase();
+let currency = curParam === 'USD' || curParam === 'KRW' ? curParam : ((typeof tvInitialLang === 'function' ? tvInitialLang() : 'ko') === 'ko' ? 'KRW' : 'USD');
 let methodWidget = null;
 let wq = Promise.resolve();
 const widgetJob = fn => (wq = wq.then(fn, fn));
